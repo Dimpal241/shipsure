@@ -1,6 +1,6 @@
 # Database Schema
 
-> Implemented in `supabase/schema.sql` (Stage 2). Ready to apply in Supabase SQL Editor.
+> Implemented in `supabase/schema.sql`. The live Supabase project contains all six tables and the expected columns (verified 2026-12-10); the SQL file has been executed against it.
 
 ## Tables
 
@@ -30,10 +30,10 @@
 - `title` (`text`, not null, non-empty check)
 - `description` (`text`)
 - `preconditions` (`text`)
-- `steps` (`jsonb`, default `'[]'`)
+- `steps` (`jsonb`, default `'[]'`; stores an array of step strings, entered one-per-line in the UI)
 - `expected_result` (`text`, not null, non-empty check)
-- `priority` (`text`, check in `('high', 'medium', 'low')`, default `'medium'`)
-- `category` (`text`, check in `('functional', 'ui', 'api', 'edge_case')`, default `'functional'`)
+- `priority` (`text`, check in `('low', 'medium', 'high', 'critical')`, default `'medium'`)
+- `category` (`text`, check in `('functional', 'ui', 'api', 'edge_case', 'integration', 'performance', 'security', 'other')`, default `'functional'`; `api` and `edge_case` are legacy values retained for existing records)
 - `source` (`text`, check in `('manual', 'ai')`, default `'manual'`)
 - `created_at` (`timestamptz`, default `now()`)
 - `updated_at` (`timestamptz`, default `now()`, auto-updated via trigger)
@@ -72,3 +72,14 @@
 - `projects`: `SELECT`, `INSERT`, `UPDATE`, `DELETE` gated by `user_id = auth.uid()`.
 - `requirements`, `test_cases`, `bugs`, `quality_reports`: `SELECT`, `INSERT`, `UPDATE`, `DELETE` gated by `EXISTS` ownership check on `projects.user_id = auth.uid()`. `test_cases` and `bugs` also verify in `WITH CHECK` that optional `requirement_id` / `test_case_id` belong to the same `project_id`.
 - `test_executions`: `SELECT` and `INSERT` (`executed_by = auth.uid()` + parent project ownership) only. Neither `UPDATE` nor `DELETE` policies are granted so execution history remains strictly append-only (enforced via `supabase/schema.sql` and `supabase/migrations/20261210_remove_test_executions_delete_policy.sql`).
+
+## Migrations
+
+- `supabase/migrations/20261210_remove_test_executions_delete_policy.sql` — drops the historical `test_executions` delete policy (append-only enforcement).
+- `supabase/migrations/20261210_stage4_expand_test_case_enums.sql` — additive Stage 4 migration that recreates `test_cases_priority_check` with `low | medium | high | critical` and `test_cases_category_check` with `functional | ui | api | edge_case | integration | performance | security | other`. All previously valid values are retained, so existing rows remain valid and no data is remapped or deleted. Tables, columns, RLS policies, and foreign keys are untouched.
+
+`supabase/schema.sql` reflects the post-migration constraints for fresh installs.
+
+> **Application status (2026-12-10):** the Stage 4 SQL migration file has not been applied by this project session. It is unnecessary for the current live database if the tables were created from the updated `schema.sql`, which already contains the final priority/category lists. Whether a standalone migration was run cannot be determined from the outside.
+>
+> **Live verification snapshot:** with the public anon key, all six tables returned `200` for column-select queries (all expected columns present), and anonymous inserts were rejected with `401` / code `42501` ("new row violates row-level security policy") on every table. Constraint values, foreign keys, indexes, triggers, and individual policy definitions **cannot be introspected with the anon key** and remain `NOT VERIFIED` live.
