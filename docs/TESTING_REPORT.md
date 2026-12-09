@@ -36,3 +36,16 @@
 - **Status:** **NOT VERIFIED**
 - **Reason:** Requires two live Supabase test accounts (`User A` and `User B`) against a configured Supabase project.
 - **Pending checks:** Cross-user read/update/delete rejection on `projects`, `requirements`, `test_cases`, `bugs`, `quality_reports`, and `test_executions`, plus cross-project FK association rejection.
+
+## Stage 3 — Dashboard & Project Management Verification
+- **Date:** 2026-12-10
+- **Static & Unit Checks Executed:**
+  1. `npm.cmd test` (`node --test tests/*.test.ts`) — **PASSED** (`13/13` tests passed, `exit 0`):
+     - Verified `createProjectSchema` and `updateProjectSchema` validation (required name, URL format, status enum, empty update rejection).
+     - Verified `isValidUuid` and `isProtectedPath("/projects")` / `isProtectedPath("/projects/123")`.
+     - Verified `computeDashboardMetrics` with empty datasets (no fabricated values) and realistic multi-table records.
+  2. `npm.cmd run lint` — **PASSED** (`exit 0`).
+  3. `npx.cmd tsc --noEmit` — **PASSED** (`exit 0`).
+  4. `npm.cmd run build` — **PASSED** (`exit 0`; `/dashboard`, `/projects`, `/projects/[id]`, `/api/projects`, `/api/projects/[id]` built cleanly).
+- **Live Supabase CRUD & Auth Integration:**
+  - **Status:** **NOT VERIFIED** (`.env.local` not configured yet; live project creation/editing/deletion against Supabase PostgreSQL and live unauthorized cross-user API tests require `.env.local` and `supabase/schema.sql` applied).

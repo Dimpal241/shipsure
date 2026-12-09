@@ -19,3 +19,10 @@
 - Wrapped dynamic auth checks in `<Suspense>` boundaries for Next.js 16 `cacheComponents` compatibility.
 - Added `tests/stage2.test.ts` (`7/7` passing) and verified `tsc --noEmit`, `lint`, `build`, and dev server route responses.
 - **Stage 2 Audit:** Removed `test_executions_delete_own` RLS policy from `supabase/schema.sql` and added `supabase/migrations/20261210_remove_test_executions_delete_policy.sql` to enforce strict append-only execution history (`SELECT` and `INSERT` only). Re-ran `test`, `lint`, `tsc --noEmit`, and `build` (all passed). Live Supabase & multi-user RLS tests remain `NOT VERIFIED` pending `.env.local` credentials.
+
+## 2026-12-10 — Stage 3: Dashboard and Project Management
+- Extended `src/lib/supabase/routes.ts` to protect `/projects` and `/projects/*`.
+- Created Zod project validators (`src/lib/validations/project.ts`) and pure dashboard aggregation logic (`src/lib/dashboard/metrics.ts`).
+- Created server-side Supabase project & dashboard queries (`src/lib/supabase/projects.ts`) and REST API routes (`/api/projects`, `/api/projects/[id]`) deriving `user_id` strictly from `getAuthenticatedUser()`.
+- Built `AppShell` (`src/components/dashboard/app-shell.tsx`), `(dashboard)/layout.tsx`, real-data Dashboard Overview (`/dashboard`), Projects List (`/projects`), and Project Detail (`/projects/[id]`) with Create, Edit, and Delete confirmation dialogs.
+- Added `tests/stage3.test.ts` (`13/13` total tests passing) and verified `lint`, `tsc --noEmit`, and `build`.

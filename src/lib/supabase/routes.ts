@@ -1,4 +1,4 @@
-const PROTECTED_PREFIXES = ["/dashboard"];
+const PROTECTED_PREFIXES = ["/dashboard", "/projects"];
 const AUTH_ROUTES = ["/login", "/signup"];
 
 export function isProtectedPath(pathname: string): boolean {

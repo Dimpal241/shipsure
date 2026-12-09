@@ -1,18 +1,20 @@
 # API Documentation
 
-## Implemented Routes (Stage 2)
+## Implemented Routes (Stage 2–3)
 
 | Method | Route | Description | Auth |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/auth/callback` | Exchanges Supabase PKCE/email-confirmation `code` for a session and redirects to `/dashboard` (or `/login?error=...`). | Public (OAuth/Email callback) |
+| `GET` | `/api/projects` | List authenticated user's projects ordered by `updated_at` desc. | Required (`401` if unauthenticated) |
+| `POST` | `/api/projects` | Create a project (`user_id` derived server-side from `auth.uid()`, Zod validated). | Required (`401` if unauthenticated) |
+| `GET` | `/api/projects/[id]` | Get single owned project + summary stats (`400` invalid UUID, `404` not found). | Required (`401` if unauthenticated) |
+| `PATCH` | `/api/projects/[id]` | Update owned project fields (Zod validated). | Required (`401` if unauthenticated) |
+| `DELETE` | `/api/projects/[id]` | Delete owned project. | Required (`401` if unauthenticated) |
 
-## Planned Routes (Stages 3–6)
+## Planned Routes (Stages 4–6)
 
 | Method | Route | Description | Stage |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Application health check | Stage 3 |
-| `GET`, `POST` | `/api/projects` | List user's projects / Create project | Stage 3 |
-| `GET`, `PATCH`, `DELETE` | `/api/projects/[id]` | Get project details / Update / Delete | Stage 3 |
 | `GET`, `POST` | `/api/projects/[id]/test-cases` | List or create test cases | Stage 4 |
 | `PATCH`, `DELETE` | `/api/test-cases/[id]` | Update test case / Delete | Stage 4 |
 | `POST` | `/api/test-cases/[id]/executions` | Record immutable test execution | Stage 4 |
