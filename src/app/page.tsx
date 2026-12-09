@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Bug,
   CheckCircle2,
@@ -6,7 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 const workflowSteps = [
   {
@@ -50,12 +51,18 @@ export default function Home() {
           </div>
 
           <nav className="flex items-center gap-3">
-            <span className="hidden text-xs font-medium text-muted-foreground sm:inline-block">
-              MVP Workspace Setup
-            </span>
-            <Button variant="outline" size="sm" disabled>
-              Sign In (Stage 2)
-            </Button>
+            <Link
+              href="/login"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/signup"
+              className={buttonVariants({ variant: "default", size: "sm" })}
+            >
+              Get Started
+            </Link>
           </nav>
         </div>
       </header>
@@ -81,9 +88,12 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button size="lg" disabled>
-                Get Started — Coming in Stage 2
-              </Button>
+              <Link
+                href="/signup"
+                className={buttonVariants({ variant: "default", size: "lg" })}
+              >
+                Get Started
+              </Link>
               <a
                 href="#workflow"
                 className={buttonVariants({ variant: "outline", size: "lg" })}

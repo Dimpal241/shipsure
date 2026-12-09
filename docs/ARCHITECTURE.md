@@ -5,21 +5,19 @@ ShipSure is a full-stack Next.js (App Router) application deployed on Vercel, ba
 
 ## System Layers
 1. **Presentation Layer (`src/app`, `src/components`)**
-   - Next.js App Router pages (Server Components for initial data loading and auth guards; Client Components for interactive workflows).
+   - Next.js 16 App Router pages (Server Components for initial data loading and auth guards; Client Components for interactive workflows).
    - Styled with Tailwind CSS v4 and `shadcn/ui` (`base-nova` style, Lucide icons).
-   - Data visualization with Recharts (planned in Stage 6).
+   - Authentication UI at `/login` and `/signup` (`src/components/auth/auth-form.tsx`) and protected `/dashboard` shell (`src/components/auth/logout-button.tsx`).
 
-2. **API & Validation Layer (`src/app/api`, `src/lib/validations`)**
-   - Next.js Route Handlers validate all incoming payloads and AI outputs using Zod schemas.
-   - Authenticated via Supabase server client reading HTTP-only session cookies.
+2. **Proxy & Session Layer (`src/proxy.ts`, `src/lib/supabase/proxy.ts`, `src/lib/supabase/routes.ts`)**
+   - Uses Next.js 16 `proxy.ts` (replacing deprecated `middleware.ts`) to refresh Supabase session cookies on incoming requests.
+   - Enforces route-level redirects: unauthenticated requests to `/dashboard/*` redirect to `/login`; authenticated requests to `/login` or `/signup` redirect to `/dashboard`.
 
-3. **Data & Auth Layer (`src/lib/supabase`, `supabase/`)**
-   - Supabase Authentication (Email/Password).
-   - Supabase PostgreSQL with Row-Level Security (RLS) scoped to `auth.uid()`.
+3. **Data & Auth Layer (`src/lib/supabase`, `supabase/schema.sql`)**
+   - Browser client (`src/lib/supabase/client.ts`) and Server client (`src/lib/supabase/server.ts`) built with `@supabase/ssr` and public `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` only (no service-role key exposed to the browser).
+   - Email confirmation / PKCE callback handled at `src/app/auth/callback/route.ts`.
+   - 6-table PostgreSQL schema with Row-Level Security (RLS) scoped to `auth.uid()`.
 
-4. **AI & Scoring Layer (`src/lib/gemini`, `src/lib/readiness.ts`)**
-   - Server-only `@google/genai` integration (`GEMINI_API_KEY` never exposed to the client).
-   - Deterministic readiness score (0–100) + `GO`/`NO-GO` decision paired with Gemini qualitative risk summaries and launch recommendations.
-
-## Status
-- **Stage 1:** Foundation initialized. Business logic, Supabase, and Gemini integrations are deferred to Stages 2–6.
+4. **Validation & AI Layer (`src/lib/validations`, `src/lib/gemini`)**
+   - Zod schemas in `src/lib/validations/auth.ts` validate login and signup inputs.
+   - Gemini API and readiness scoring remain planned for Stages 4–6.
