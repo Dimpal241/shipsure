@@ -64,8 +64,11 @@ test("schema.sql defines ownership policies using auth.uid() and WITH CHECK", ()
 
 test("schema.sql enforces key constraints and ON DELETE integrity", () => {
   assert.match(schemaSql, /status IN \('active', 'archived'\)/);
-  assert.match(schemaSql, /priority IN \('high', 'medium', 'low'\)/);
-  assert.match(schemaSql, /category IN \('functional', 'ui', 'api', 'edge_case'\)/);
+  assert.match(schemaSql, /priority IN \('low', 'medium', 'high', 'critical'\)/);
+  assert.match(
+    schemaSql,
+    /category IN \('functional', 'ui', 'api', 'edge_case', 'integration', 'performance', 'security', 'other'\)/
+  );
   assert.match(schemaSql, /source IN \('manual', 'ai'\)/);
   assert.match(schemaSql, /status IN \('passed', 'failed', 'blocked'\)/);
   assert.match(schemaSql, /severity IN \('critical', 'high', 'medium', 'low'\)/);

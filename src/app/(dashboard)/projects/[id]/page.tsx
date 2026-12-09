@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ProjectDetailClient } from "@/components/projects/project-detail-client";
 import { getUserProjectById } from "@/lib/supabase/projects";
+import { getProjectTestCaseMetrics } from "@/lib/supabase/test-cases";
 import { getAuthenticatedUser } from "@/lib/supabase/server";
 import { isValidUuid } from "@/lib/validations/project";
 
@@ -20,15 +21,28 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
     notFound();
   }
 
-  const { project, stats, error } = await getUserProjectById(user.id, id);
+  const [{ project, stats, error }, testCaseMetrics] = await Promise.all([
+    getUserProjectById(user.id, id),
+    getProjectTestCaseMetrics(user.id, id),
+  ]);
+
   if (error) {
     throw new Error(error);
+  }
+  if (testCaseMetrics.error) {
+    throw new Error(testCaseMetrics.error);
   }
   if (!project) {
     notFound();
   }
 
-  return <ProjectDetailClient initialProject={project} stats={stats} />;
+  return (
+    <ProjectDetailClient
+      initialProject={project}
+      stats={stats}
+      testCaseMetrics={testCaseMetrics.metrics}
+    />
+  );
 }
 
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
