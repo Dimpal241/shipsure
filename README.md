@@ -29,11 +29,4 @@ launch readiness.
 - Gemini API
 - Vercel
 
-## Project Status
-🚧 Under Development
 
-## Deployment
-Coming soon.
-
-## Developer
-Akshat Nawaria
