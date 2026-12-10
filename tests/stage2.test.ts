@@ -67,7 +67,7 @@ test("schema.sql enforces key constraints and ON DELETE integrity", () => {
   assert.match(schemaSql, /priority IN \('low', 'medium', 'high', 'critical'\)/);
   assert.match(
     schemaSql,
-    /category IN \('functional', 'ui', 'api', 'edge_case', 'integration', 'performance', 'security', 'other'\)/
+    /category IN \('functional', 'negative', 'boundary', 'security', 'performance', 'ui', 'integration', 'edge_case', 'other', 'api'\)/
   );
   assert.match(schemaSql, /source IN \('manual', 'ai'\)/);
   assert.match(schemaSql, /status IN \('passed', 'failed', 'blocked'\)/);

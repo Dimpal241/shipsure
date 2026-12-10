@@ -12,10 +12,12 @@ import {
   createTestCaseSchema,
   executionSchema,
   stepsFromText,
+  testCaseCategoryOptions,
   testCaseCategoryValues,
   testCasePriorityValues,
   updateTestCaseSchema,
 } from "../src/lib/validations/test-case.ts";
+import { categoryLabels } from "../src/lib/test-cases/labels.ts";
 
 const repoRoot = process.cwd();
 
@@ -83,11 +85,15 @@ test("test case priority and category enums accept Stage 4 values", () => {
   ]);
   assert.deepEqual([...testCaseCategoryValues], [
     "functional",
+    "negative",
+    "boundary",
+    "security",
+    "performance",
     "ui",
     "integration",
-    "performance",
-    "security",
+    "edge_case",
     "other",
+    "api",
   ]);
 
   for (const priority of testCasePriorityValues) {
@@ -106,6 +112,22 @@ test("test case priority and category enums accept Stage 4 values", () => {
       category,
     });
     assert.equal(parsed.success, true, `category ${category} should be valid`);
+  }
+});
+
+test("UI exposes the six user-facing categories and labels cover every stored value", () => {
+  assert.deepEqual([...testCaseCategoryOptions], [
+    "functional",
+    "negative",
+    "boundary",
+    "security",
+    "performance",
+    "ui",
+  ]);
+  assert.equal(categoryLabels.ui, "Usability");
+
+  for (const category of testCaseCategoryValues) {
+    assert.ok(categoryLabels[category], `missing label for ${category}`);
   }
 });
 
@@ -316,27 +338,49 @@ test("delete is blocked while execution history exists", () => {
   assert.match(testCaseRoute, /status: 409/);
 });
 
-test("schema and migration allow all Stage 4 values and keep legacy ones", () => {
+test("schema and migrations allow all category values and keep legacy ones", () => {
   const schema = readSource("supabase/schema.sql");
-  const migration = readSource(
+  const stage4Migration = readSource(
     "supabase/migrations/20261210_stage4_expand_test_case_enums.sql"
   );
+  const stage5Migration = readSource(
+    "supabase/migrations/20261210_stage5_expand_test_case_categories.sql"
+  );
 
-  for (const source of [schema, migration]) {
-    assert.match(source, /'critical'/);
-    for (const category of [
-      "integration",
-      "performance",
-      "security",
-      "other",
-      "api",
-      "edge_case",
-    ]) {
+  const allCategories = [
+    "functional",
+    "negative",
+    "boundary",
+    "security",
+    "performance",
+    "ui",
+    "integration",
+    "edge_case",
+    "other",
+    "api",
+  ];
+
+  for (const source of [schema, stage5Migration]) {
+    for (const category of allCategories) {
       assert.match(source, new RegExp(`'${category}'`));
     }
   }
+  assert.match(schema, /'critical'/);
 
-  assert.doesNotMatch(migration, /DELETE FROM/i);
-  assert.doesNotMatch(migration, /UPDATE public\.test_cases/i);
-  assert.doesNotMatch(migration, /ALTER TABLE public\.(?!test_cases)/);
+  for (const category of [
+    "integration",
+    "performance",
+    "security",
+    "other",
+    "api",
+    "edge_case",
+  ]) {
+    assert.match(stage4Migration, new RegExp(`'${category}'`));
+  }
+
+  for (const migration of [stage4Migration, stage5Migration]) {
+    assert.doesNotMatch(migration, /DELETE FROM/i);
+    assert.doesNotMatch(migration, /UPDATE public\.test_cases/i);
+    assert.doesNotMatch(migration, /ALTER TABLE public\.(?!test_cases)/);
+  }
 });

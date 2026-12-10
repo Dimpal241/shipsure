@@ -14,7 +14,7 @@ import {
 import {
   createTestCaseSchema,
   stepsFromText,
-  testCaseCategoryValues,
+  testCaseCategoryOptions,
   testCasePriorityValues,
   updateTestCaseSchema,
   type TestCaseCategory,
@@ -66,6 +66,12 @@ export function TestCaseFormDialog({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const categoryOptions =
+    initialTestCase &&
+    !testCaseCategoryOptions.includes(initialTestCase.category)
+      ? [...testCaseCategoryOptions, initialTestCase.category]
+      : testCaseCategoryOptions;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -318,7 +324,7 @@ export function TestCaseFormDialog({
                 disabled={isSubmitting}
                 className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
-                {testCaseCategoryValues.map((value) => (
+                {categoryOptions.map((value) => (
                   <option key={value} value={value}>
                     {categoryLabels[value]}
                   </option>

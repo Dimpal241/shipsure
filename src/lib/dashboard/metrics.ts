@@ -1,3 +1,10 @@
+import {
+  computeRequirementCoverage,
+  countBugSeverities,
+  type BugSeverityCounts,
+  type RequirementRef,
+} from "../analytics/coverage.ts";
+
 export interface ProjectRecord {
   id: string;
   user_id: string;
@@ -13,6 +20,7 @@ export interface TestCaseSummaryRecord {
   id: string;
   project_id: string;
   title: string;
+  requirement_id?: string | null;
   created_at: string;
 }
 
@@ -57,6 +65,10 @@ export interface DashboardMetrics {
   blockedExecutions: number;
   totalExecutions: number;
   openBugs: number;
+  totalRequirements: number;
+  coveredRequirements: number;
+  requirementCoveragePercent: number | null;
+  bugSeverityCounts: BugSeverityCounts;
   averageReadinessScore: number | null;
   goReportsCount: number;
   noGoReportsCount: number;
@@ -70,8 +82,14 @@ export function computeDashboardMetrics(input: {
   executions: TestExecutionSummaryRecord[];
   bugs: BugSummaryRecord[];
   qualityReports: QualityReportSummaryRecord[];
+  requirements?: RequirementRef[];
 }): DashboardMetrics {
   const { projects, testCases, executions, bugs, qualityReports } = input;
+  const coverage = computeRequirementCoverage(
+    input.requirements ?? [],
+    testCases
+  );
+  const bugSeverityCounts = countBugSeverities(bugs);
 
   const activeProjects = projects.filter((p) => p.status === "active").length;
   const passedExecutions = executions.filter(
@@ -155,6 +173,10 @@ export function computeDashboardMetrics(input: {
     blockedExecutions,
     totalExecutions: executions.length,
     openBugs,
+    totalRequirements: coverage.totalRequirements,
+    coveredRequirements: coverage.coveredRequirements,
+    requirementCoveragePercent: coverage.coveragePercent,
+    bugSeverityCounts,
     averageReadinessScore,
     goReportsCount,
     noGoReportsCount,

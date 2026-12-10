@@ -7,6 +7,7 @@ import type {
 export interface ProjectRef {
   id: string;
   name: string;
+  description?: string | null;
 }
 
 export interface RequirementOption {

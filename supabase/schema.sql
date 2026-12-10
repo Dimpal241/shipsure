@@ -74,9 +74,10 @@ CREATE TABLE IF NOT EXISTS public.test_cases (
   steps JSONB NOT NULL DEFAULT '[]'::jsonb,
   expected_result TEXT NOT NULL CHECK (char_length(trim(expected_result)) > 0),
   priority TEXT NOT NULL DEFAULT 'medium' CHECK (priority IN ('low', 'medium', 'high', 'critical')),
-  -- 'api' and 'edge_case' are legacy values retained for backward compatibility;
-  -- the Stage 4 UI exposes functional, ui, integration, performance, security, other.
-  category TEXT NOT NULL DEFAULT 'functional' CHECK (category IN ('functional', 'ui', 'api', 'edge_case', 'integration', 'performance', 'security', 'other')),
+  -- 'api', 'edge_case', 'integration', and 'other' are legacy values retained
+  -- for backward compatibility; the UI offers functional, negative, boundary,
+  -- security, performance, and usability (stored as 'ui').
+  category TEXT NOT NULL DEFAULT 'functional' CHECK (category IN ('functional', 'negative', 'boundary', 'security', 'performance', 'ui', 'integration', 'edge_case', 'other', 'api')),
   source TEXT NOT NULL DEFAULT 'manual' CHECK (source IN ('manual', 'ai')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()

@@ -13,6 +13,12 @@ import {
   XCircle,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  BugSeverityChart,
+  CoverageDonut,
+  ExecutionOutcomeChart,
+} from "@/components/analytics/coverage-charts";
+import { formatDateUtc } from "@/lib/date-format";
 import { getDashboardData } from "@/lib/supabase/projects";
 import { getAuthenticatedUser } from "@/lib/supabase/server";
 
@@ -123,6 +129,48 @@ async function DashboardOverviewContent() {
           <p className="mt-1 text-xs text-muted-foreground">
             Open or in progress
           </p>
+        </div>
+      </section>
+
+      <section
+        aria-label="Coverage and quality analytics"
+        className="grid gap-4 lg:grid-cols-3"
+      >
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Requirement Coverage</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {metrics.coveredRequirements} of {metrics.totalRequirements}{" "}
+            requirements covered by test cases
+          </p>
+          <CoverageDonut
+            coverage={{
+              totalRequirements: metrics.totalRequirements,
+              coveredRequirements: metrics.coveredRequirements,
+              uncoveredRequirements:
+                metrics.totalRequirements - metrics.coveredRequirements,
+              coveragePercent: metrics.requirementCoveragePercent,
+            }}
+          />
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Execution Outcomes</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Passed, failed, and blocked across all runs
+          </p>
+          <ExecutionOutcomeChart
+            passed={metrics.passedExecutions}
+            failed={metrics.failedExecutions}
+            blocked={metrics.blockedExecutions}
+          />
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Bug Severity Distribution</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            All logged bugs by severity
+          </p>
+          <BugSeverityChart counts={metrics.bugSeverityCounts} />
         </div>
       </section>
 
@@ -242,7 +290,7 @@ async function DashboardOverviewContent() {
                     dateTime={item.timestamp}
                     className="shrink-0 text-xs text-muted-foreground"
                   >
-                    {new Date(item.timestamp).toLocaleDateString()}
+                    {formatDateUtc(item.timestamp)}
                   </time>
                 </li>
               ))}

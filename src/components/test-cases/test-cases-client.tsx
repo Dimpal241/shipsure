@@ -10,9 +10,11 @@ import {
   Pencil,
   Plus,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { AiTestGeneratorDialog } from "./ai-test-generator-dialog";
 import { DeleteTestCaseDialog } from "./delete-test-case-dialog";
 import { ExecutionStatusBadge, PriorityBadge, CategoryBadge } from "./status-badge";
 import { TestCaseFormDialog } from "./test-case-form-dialog";
@@ -34,7 +36,7 @@ import type {
   TestExecutionRecord,
 } from "@/lib/test-cases/metrics";
 import {
-  testCaseCategoryValues,
+  testCaseCategoryOptions,
   testCasePriorityValues,
   type TestCaseCategory,
   type TestCasePriority,
@@ -72,6 +74,7 @@ export function TestCasesClient({
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [page, setPage] = useState(1);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showAiGenerator, setShowAiGenerator] = useState(false);
   const [editingTestCase, setEditingTestCase] =
     useState<TestCaseWithLatest | null>(null);
   const [deletingTestCase, setDeletingTestCase] =
@@ -79,6 +82,10 @@ export function TestCasesClient({
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const dismissToast = useCallback(() => setToast(null), []);
+
+  const legacyCategoryFilters = Array.from(
+    new Set(testCases.map((testCase) => testCase.category))
+  ).filter((category) => !testCaseCategoryOptions.includes(category));
 
   const metrics = computeTestCaseMetrics(
     testCases,
@@ -174,6 +181,21 @@ export function TestCasesClient({
     router.refresh();
   }
 
+  function handleAiSaved(created: TestCaseRecord[]) {
+    setTestCases((prev) => [
+      ...created.map((testCase) => ({ ...testCase, latestExecution: null })),
+      ...prev,
+    ]);
+    setShowAiGenerator(false);
+    setToast({
+      message: `${created.length} AI-generated test case${
+        created.length === 1 ? "" : "s"
+      } saved.`,
+      variant: "success",
+    });
+    router.refresh();
+  }
+
   function handleDeleted(testCaseId: string) {
     const deleted = testCases.find((testCase) => testCase.id === testCaseId);
     setTestCases((prev) => prev.filter((testCase) => testCase.id !== testCaseId));
@@ -205,13 +227,20 @@ export function TestCasesClient({
           </Link>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Test Cases</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Create, organize, and manually execute test cases for this project.
+            Create, generate, organize, and manually execute test cases for this
+            project.
           </p>
         </div>
-        <Button onClick={() => setShowCreateDialog(true)}>
-          <Plus className="h-4 w-4" />
-          New Test Case
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" onClick={() => setShowAiGenerator(true)}>
+            <Sparkles className="h-4 w-4" />
+            Generate with AI
+          </Button>
+          <Button onClick={() => setShowCreateDialog(true)}>
+            <Plus className="h-4 w-4" />
+            New Test Case
+          </Button>
+        </div>
       </div>
 
       <section
@@ -304,7 +333,7 @@ export function TestCasesClient({
               className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="all">All categories</option>
-              {testCaseCategoryValues.map((value) => (
+              {[...testCaseCategoryOptions, ...legacyCategoryFilters].map((value) => (
                 <option key={value} value={value}>
                   {categoryLabels[value]}
                 </option>
@@ -585,6 +614,15 @@ export function TestCasesClient({
             </div>
           )}
         </>
+      )}
+
+      {showAiGenerator && (
+        <AiTestGeneratorDialog
+          project={project}
+          requirements={requirements}
+          onClose={() => setShowAiGenerator(false)}
+          onSaved={handleAiSaved}
+        />
       )}
 
       {showCreateDialog && (

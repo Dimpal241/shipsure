@@ -11,13 +11,27 @@ export type TestCasePriority = (typeof testCasePriorityValues)[number];
 
 export const testCaseCategoryValues = [
   "functional",
+  "negative",
+  "boundary",
+  "security",
+  "performance",
   "ui",
   "integration",
-  "performance",
-  "security",
+  "edge_case",
   "other",
+  "api",
 ] as const;
 export type TestCaseCategory = (typeof testCaseCategoryValues)[number];
+
+/** Categories offered in the UI. Legacy values remain valid for stored rows. */
+export const testCaseCategoryOptions: readonly TestCaseCategory[] = [
+  "functional",
+  "negative",
+  "boundary",
+  "security",
+  "performance",
+  "ui",
+];
 
 export const testExecutionStatusValues = [
   "passed",

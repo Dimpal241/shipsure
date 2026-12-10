@@ -20,11 +20,15 @@ export const prioritySortOrder: Record<TestCasePriority, number> = {
 
 export const categoryLabels: Record<TestCaseCategory, string> = {
   functional: "Functional",
-  ui: "UI",
-  integration: "Integration",
-  performance: "Performance",
+  negative: "Negative",
+  boundary: "Boundary",
   security: "Security",
+  performance: "Performance",
+  ui: "Usability",
+  integration: "Integration",
+  edge_case: "Edge Case",
   other: "Other",
+  api: "API",
 };
 
 export const executionStatusLabels: Record<TestExecutionStatus, string> = {

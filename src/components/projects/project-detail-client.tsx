@@ -9,11 +9,18 @@ import {
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
+  ListChecks,
   Pencil,
   ShieldCheck,
   Trash2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  BugSeverityChart,
+  CoverageDonut,
+  ExecutionOutcomeChart,
+} from "@/components/analytics/coverage-charts";
+import { formatDateUtc } from "@/lib/date-format";
 import type { TestCaseMetrics } from "@/lib/test-cases/metrics";
 import type { ProjectRecord } from "@/lib/dashboard/metrics";
 import type { ProjectStats } from "@/lib/supabase/projects";
@@ -113,12 +120,8 @@ export function ProjectDetailClient({
                 <ExternalLink className="h-3 w-3" />
               </a>
             )}
-            <span>
-              Created {new Date(project.created_at).toLocaleDateString()}
-            </span>
-            <span>
-              Updated {new Date(project.updated_at).toLocaleDateString()}
-            </span>
+            <span>Created {formatDateUtc(project.created_at)}</span>
+            <span>Updated {formatDateUtc(project.updated_at)}</span>
           </div>
         </div>
 
@@ -201,6 +204,99 @@ export function ProjectDetailClient({
               Decision: {stats.latestDecision}
             </p>
           )}
+        </div>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Link
+          href={`/projects/${project.id}/requirements`}
+          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold">
+              <ListChecks className="h-4 w-4 text-primary" />
+              Requirements
+            </h2>
+            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </div>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Create and manage the behaviors this project must satisfy, then
+            generate test cases from selected requirements.
+          </p>
+        </Link>
+
+        <Link
+          href={`/projects/${project.id}/bugs`}
+          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold">
+              <Bug className="h-4 w-4 text-primary" />
+              Bug Tracking
+            </h2>
+            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </div>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Log defects with severity, status, and reproduction steps, and link
+            them to the test cases that surfaced them.
+          </p>
+        </Link>
+
+        <Link
+          href={`/projects/${project.id}/readiness`}
+          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold">
+              <ShieldCheck className="h-4 w-4 text-primary" />
+              Release Readiness
+            </h2>
+            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </div>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Evaluate GO / NO-GO from coverage, executions, and bugs, run AI
+            quality analysis, and save downloadable readiness reports.
+          </p>
+        </Link>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-3">
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Requirement Coverage</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {stats.requirementsCovered} of {stats.requirementsCount} requirements
+            covered by test cases
+          </p>
+          <CoverageDonut
+            coverage={{
+              totalRequirements: stats.requirementsCount,
+              coveredRequirements: stats.requirementsCovered,
+              uncoveredRequirements:
+                stats.requirementsCount - stats.requirementsCovered,
+              coveragePercent: stats.requirementCoveragePercent,
+            }}
+          />
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Execution Outcomes</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {stats.passedExecutionsCount} passed · {stats.failedExecutionsCount}{" "}
+            failed · {stats.blockedExecutionsCount} blocked
+          </p>
+          <ExecutionOutcomeChart
+            passed={stats.passedExecutionsCount}
+            failed={stats.failedExecutionsCount}
+            blocked={stats.blockedExecutionsCount}
+          />
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
+          <h2 className="text-sm font-semibold">Bug Severity Distribution</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {stats.openBugsCount} open or in progress
+          </p>
+          <BugSeverityChart counts={stats.bugSeverityCounts} />
         </div>
       </section>
 

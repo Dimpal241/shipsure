@@ -36,7 +36,7 @@ export async function getOwnedProject(
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("projects")
-    .select("id, name")
+    .select("id, name, description")
     .eq("id", projectId)
     .eq("user_id", userId)
     .maybeSingle();
@@ -108,6 +108,41 @@ export async function listRequirementOptions(
   }
 
   return { requirements: (data ?? []) as RequirementOption[], error: null };
+}
+
+export interface GenerationRequirement {
+  id: string;
+  title: string;
+  description: string | null;
+}
+
+/**
+ * Loads only requirements that belong to the given project. The caller compares
+ * the returned IDs with the requested IDs to reject cross-project references.
+ */
+export async function getRequirementsForGeneration(
+  projectId: string,
+  requirementIds: string[]
+): Promise<{ requirements: GenerationRequirement[]; error: string | null }> {
+  if (requirementIds.length === 0) {
+    return { requirements: [], error: null };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("requirements")
+    .select("id, title, description")
+    .eq("project_id", projectId)
+    .in("id", requirementIds);
+
+  if (error) {
+    return { requirements: [], error: error.message };
+  }
+
+  return {
+    requirements: (data ?? []) as GenerationRequirement[],
+    error: null,
+  };
 }
 
 export async function listProjectTestCases(
