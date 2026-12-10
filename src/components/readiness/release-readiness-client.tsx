@@ -31,9 +31,9 @@ interface ReleaseReadinessClientProps {
 }
 
 const severityStyles: Record<string, string> = {
-  high: "bg-destructive/10 text-destructive",
-  medium: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  low: "bg-muted text-muted-foreground",
+  high: "tone-critical",
+  medium: "tone-warning",
+  low: "tone-muted",
 };
 
 export function ReleaseReadinessClient({
@@ -109,20 +109,21 @@ export function ReleaseReadinessClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Link
             href={`/projects/${project.id}`}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {project.name}
           </Link>
-          <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold tracking-tight">
-            <ShieldCheck className="h-6 w-6 text-primary" />
+          <p className="eyebrow mt-3">The gate</p>
+          <h1 className="mt-1.5 flex items-center gap-2.5 font-heading text-[1.75rem] tracking-tight text-[var(--brown)] sm:text-3xl">
+            <ShieldCheck className="h-6 w-6 text-[var(--burgundy)]" />
             Release Readiness
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          <p className="script mt-1 max-w-2xl text-sm">
             Deterministic readiness assessment computed from requirement
             coverage, execution results, and open bugs.
           </p>
@@ -142,47 +143,47 @@ export function ReleaseReadinessClient({
       </div>
 
       <section
-        className={`rounded-xl border p-6 shadow-xs ${
+        className={`rounded-2xl border p-6 ${
           isGo
-            ? "border-emerald-500/40 bg-emerald-500/5"
-            : "border-destructive/40 bg-destructive/5"
+            ? "border-[#647b59]/35 bg-[#f2f4ec]"
+            : "border-[#a64d45]/35 bg-[#f8eeea]"
         }`}
       >
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
               Release Decision
             </p>
             <div className="flex items-center gap-3">
               {isGo ? (
-                <ShieldCheck className="h-9 w-9 text-emerald-600" />
+                <ShieldCheck className="h-9 w-9 text-[#4d5f43]" />
               ) : (
-                <ShieldX className="h-9 w-9 text-destructive" />
+                <ShieldX className="h-9 w-9 text-[#8f3d36]" />
               )}
               <span
-                className={`text-3xl font-extrabold tracking-tight ${
-                  isGo ? "text-emerald-600" : "text-destructive"
+                className={`font-heading text-5xl tracking-tight ${
+                  isGo ? "text-[#4d5f43]" : "text-[#8f3d36]"
                 }`}
               >
                 {isGo ? "GO" : "NO-GO"}
               </span>
             </div>
-            <p className="max-w-2xl text-sm text-muted-foreground">
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-soft)]">
               {readiness.summary}
             </p>
           </div>
 
-          <div className="shrink-0 rounded-xl border border-border bg-card px-6 py-4 text-center">
-            <p className="text-xs font-medium text-muted-foreground">
+          <div className="paper-inset shrink-0 rounded-xl px-6 py-4 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               Readiness score
             </p>
-            <p className="mt-1 text-5xl font-extrabold tracking-tight">
+            <p className="serif-number mt-1 text-5xl font-semibold text-[var(--brown)]">
               {readiness.score}
-              <span className="text-lg font-semibold text-muted-foreground">
+              <span className="ml-0.5 font-sans text-lg font-medium text-[var(--ink-soft)]">
                 /100
               </span>
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-[var(--ink-soft)]">
               GO threshold: {readiness.threshold}
             </p>
           </div>
@@ -191,24 +192,23 @@ export function ReleaseReadinessClient({
 
       <section className="grid gap-4 md:grid-cols-3">
         {readiness.factors.map((factor) => (
-          <div
-            key={factor.key}
-            className="rounded-xl border border-border bg-card p-5 shadow-xs"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">{factor.label}</h2>
-              <span className="text-xs font-medium text-muted-foreground">
+          <div key={factor.key} className="paper-panel rounded-xl p-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                {factor.label}
+              </h2>
+              <span className="font-mono text-[11px] text-[var(--ink-soft)]">
                 {factor.points} / {factor.maxPoints} pts
               </span>
             </div>
-            <p className="mt-2 text-2xl font-bold">
+            <p className="serif-number mt-2 text-3xl font-semibold text-[var(--brown)]">
               {factor.valuePercent === null
                 ? "N/A"
                 : `${factor.valuePercent}%`}
             </p>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#e9dfcb]">
               <div
-                className="h-full rounded-full bg-primary"
+                className="h-full rounded-full bg-[var(--gold)]"
                 style={{
                   width: `${Math.round(
                     (factor.points / factor.maxPoints) * 100
@@ -216,7 +216,7 @@ export function ReleaseReadinessClient({
                 }}
               />
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 text-xs leading-relaxed text-[var(--ink-soft)]">
               {factor.detail}
             </p>
           </div>
@@ -224,15 +224,15 @@ export function ReleaseReadinessClient({
       </section>
 
       {!isGo && readiness.blockingReasons.length > 0 && (
-        <section className="rounded-xl border border-destructive/40 bg-destructive/5 p-5">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-destructive">
+        <section className="tone-critical rounded-xl border border-[#a64d45]/30 p-5">
+          <h2 className="flex items-center gap-2 font-heading text-lg text-[#8f3d36]">
             <AlertTriangle className="h-4 w-4" />
             Blocking Reasons
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
             {readiness.blockingReasons.map((reason) => (
               <li key={reason} className="flex items-start gap-2">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8f3d36]" />
                 <span>{reason}</span>
               </li>
             ))}
@@ -240,29 +240,29 @@ export function ReleaseReadinessClient({
         </section>
       )}
 
-      <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <ClipboardCheck className="h-4 w-4 text-primary" />
+      <section className="paper-panel rounded-xl p-5">
+        <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+          <ClipboardCheck className="h-4 w-4 text-[var(--burgundy)]" />
           Recommended Actions
         </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {readiness.recommendations.map((item) => (
             <li key={item} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4d5f43]" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
+      <section className="rounded-xl border border-[#70433f]/25 bg-[var(--paper-bright)] p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <Sparkles className="h-4 w-4 text-primary" />
+            <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+              <Sparkles className="h-4 w-4 text-[var(--burgundy)]" />
               AI Quality Intelligence
             </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <p className="mt-0.5 text-xs text-[var(--ink-soft)]">
               Advisory analysis from Gemini. It can never change the
               deterministic GO / NO-GO decision or score.
             </p>
@@ -275,7 +275,7 @@ export function ReleaseReadinessClient({
             {aiLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-4 w-4 text-[var(--burgundy)]" />
             )}
             {aiLoading ? "Analyzing..." : "Run AI Analysis"}
           </Button>
@@ -284,7 +284,7 @@ export function ReleaseReadinessClient({
         {aiError && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive"
+            className="tone-critical mt-4 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
           >
             {aiError}
           </p>
@@ -293,33 +293,39 @@ export function ReleaseReadinessClient({
         {aiAnalysis && (
           <div className="mt-5 space-y-5">
             <div>
-              <h3 className="text-sm font-semibold">Summary</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                Summary
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink-soft)]">
                 {aiAnalysis.summary}
               </p>
             </div>
 
             {aiAnalysis.risks.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold">Quality Risks</h3>
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                  Quality Risks
+                </h3>
                 <ul className="mt-2 space-y-2">
                   {aiAnalysis.risks.map((risk) => (
                     <li
                       key={`${risk.title}-${risk.description}`}
-                      className="rounded-lg border border-border p-3"
+                      className="paper-inset rounded-lg p-3"
                     >
                       <div className="flex items-center gap-2">
                         <span
-                          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
                             severityStyles[risk.severity] ??
                             severityStyles.low
                           }`}
                         >
                           {risk.severity}
                         </span>
-                        <span className="text-sm font-medium">{risk.title}</span>
+                        <span className="text-sm font-medium text-[var(--brown)]">
+                          {risk.title}
+                        </span>
                       </div>
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-[var(--ink-soft)]">
                         {risk.description}
                       </p>
                     </li>
@@ -330,8 +336,10 @@ export function ReleaseReadinessClient({
 
             {aiAnalysis.missing_coverage.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold">Missing Coverage</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                  Missing Coverage
+                </h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--ink-soft)]">
                   {aiAnalysis.missing_coverage.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -341,8 +349,10 @@ export function ReleaseReadinessClient({
 
             {aiAnalysis.recurring_failures.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold">Recurring Failures</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                  Recurring Failures
+                </h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--ink-soft)]">
                   {aiAnalysis.recurring_failures.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -352,27 +362,29 @@ export function ReleaseReadinessClient({
 
             {aiAnalysis.recommendations.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
                   AI Recommendations
                 </h3>
                 <ul className="mt-2 space-y-2">
                   {aiAnalysis.recommendations.map((item) => (
                     <li
                       key={`${item.title}-${item.description}`}
-                      className="rounded-lg border border-border p-3"
+                      className="paper-inset rounded-lg p-3"
                     >
                       <div className="flex items-center gap-2">
                         <span
-                          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
                             severityStyles[item.priority] ??
                             severityStyles.low
                           }`}
                         >
                           {item.priority}
                         </span>
-                        <span className="text-sm font-medium">{item.title}</span>
+                        <span className="text-sm font-medium text-[var(--brown)]">
+                          {item.title}
+                        </span>
                       </div>
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-[var(--ink-soft)]">
                         {item.description}
                       </p>
                     </li>
@@ -384,18 +396,18 @@ export function ReleaseReadinessClient({
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <FileText className="h-4 w-4 text-primary" />
+      <section className="paper-panel rounded-xl p-5">
+        <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+          <FileText className="h-4 w-4 text-[var(--burgundy)]" />
           Saved Readiness Reports
         </h2>
         {reports.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="script mt-3 text-sm">
             No reports saved yet. Use “Generate Report” to persist the current
             readiness assessment.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-border">
+          <ul className="mt-3 divide-y divide-[var(--line)]">
             {reports.map((report) => (
               <li
                 key={report.id}
@@ -403,26 +415,26 @@ export function ReleaseReadinessClient({
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
                       report.decision === "GO"
-                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "bg-destructive/10 text-destructive"
+                        ? "tone-success"
+                        : "tone-critical"
                     }`}
                   >
                     {report.decision === "GO" ? "GO" : "NO-GO"}
                   </span>
                   <div>
-                    <p className="text-sm font-medium">
+                    <p className="text-sm font-medium text-[var(--brown)]">
                       Score {report.readiness_score}/100
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="font-mono text-[11px] text-[var(--ink-soft)]">
                       Saved {formatDateUtc(report.created_at)}
                     </p>
                   </div>
                 </div>
                 <Link
                   href={`/projects/${project.id}/readiness/${report.id}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                  className="gold-link inline-flex items-center gap-1 text-sm font-medium"
                 >
                   View report
                   <ArrowRight className="h-3.5 w-3.5" />

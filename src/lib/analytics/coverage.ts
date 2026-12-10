@@ -65,9 +65,9 @@ export function countBugSeverities(bugs: BugSeverityRef[]): BugSeverityCounts {
 
 export function toSeverityChartData(counts: BugSeverityCounts) {
   return [
-    { severity: "Critical", count: counts.critical, fill: "#dc2626" },
-    { severity: "High", count: counts.high, fill: "#ea580c" },
-    { severity: "Medium", count: counts.medium, fill: "#d97706" },
-    { severity: "Low", count: counts.low, fill: "#65a30d" },
+    { severity: "Critical", count: counts.critical, fill: "#a64d45" },
+    { severity: "High", count: counts.high, fill: "#b77c68" },
+    { severity: "Medium", count: counts.medium, fill: "#c28a43" },
+    { severity: "Low", count: counts.low, fill: "#647b59" },
   ];
 }

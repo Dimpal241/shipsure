@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/editorial";
 import { Toast, type ToastMessage } from "@/components/test-cases/toast";
 import { formatDateUtc } from "@/lib/date-format";
 import {
@@ -98,40 +99,43 @@ export function BugsClient({
       <div>
         <Link
           href={`/projects/${project.id}`}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to {project.name}
         </Link>
       </div>
 
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs sm:flex-row sm:items-start">
+      <div className="paper-panel flex flex-col justify-between gap-5 rounded-xl p-6 sm:flex-row sm:items-start">
         <div>
-          <div className="flex items-center gap-2">
-            <Bug className="h-5 w-5 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight">Bug Tracking</h1>
+          <Eyebrow>The errata</Eyebrow>
+          <div className="mt-2 flex items-center gap-2.5">
+            <Bug className="h-5 w-5 text-[var(--burgundy)]" />
+            <h1 className="font-heading text-3xl leading-tight text-[var(--brown)]">
+              Bug Tracking
+            </h1>
           </div>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          <p className="script mt-1 max-w-2xl text-sm">
             Log defects found during testing, track severity and status, and
             link bugs to the test case that surfaced them.
           </p>
-          <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <span>
-              <span className="font-semibold text-foreground">
+          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-xs text-[var(--ink-soft)]">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {bugs.length}
-              </span>{" "}
+              </span>
               total
             </span>
-            <span>
-              <span className="font-semibold text-foreground">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {activeBugs}
-              </span>{" "}
+              </span>
               open / in progress
             </span>
-            <span>
-              <span className="font-semibold text-destructive">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[#8f3d36]">
                 {criticalBugs}
-              </span>{" "}
+              </span>
               unresolved critical
             </span>
           </div>
@@ -147,16 +151,19 @@ export function BugsClient({
         </Button>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="flex flex-col gap-3 border-b border-border px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-sm font-semibold">
+      <section className="paper-panel overflow-hidden rounded-xl">
+        <div className="flex flex-col gap-3 border-b border-[var(--line)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
             Bugs
-            <span className="ml-2 text-xs font-normal text-muted-foreground">
+            <span className="ml-2 font-sans text-xs font-normal text-[var(--ink-soft)]">
               {filteredBugs.length} shown
             </span>
           </h2>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="text-xs text-muted-foreground" htmlFor="severity-filter">
+            <label
+              className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
+              htmlFor="severity-filter"
+            >
               Severity
             </label>
             <select
@@ -165,7 +172,7 @@ export function BugsClient({
               onChange={(event) =>
                 setSeverityFilter(event.target.value as SeverityFilter)
               }
-              className="h-8 rounded-lg border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-9 rounded-md border border-[var(--line-strong)] bg-[var(--paper-bright)] px-2.5 text-xs text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35"
             >
               <option value="all">All</option>
               {bugSeverityValues.map((value) => (
@@ -175,7 +182,10 @@ export function BugsClient({
               ))}
             </select>
 
-            <label className="ml-1 text-xs text-muted-foreground" htmlFor="status-filter">
+            <label
+              className="ml-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
+              htmlFor="status-filter"
+            >
               Status
             </label>
             <select
@@ -184,7 +194,7 @@ export function BugsClient({
               onChange={(event) =>
                 setStatusFilter(event.target.value as StatusFilter)
               }
-              className="h-8 rounded-lg border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-9 rounded-md border border-[var(--line-strong)] bg-[var(--paper-bright)] px-2.5 text-xs text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35"
             >
               <option value="all">All</option>
               {bugStatusValues.map((value) => (
@@ -201,7 +211,7 @@ export function BugsClient({
                   setSeverityFilter("all");
                   setStatusFilter("all");
                 }}
-                className="text-xs font-medium text-primary hover:underline"
+                className="gold-link"
               >
                 Reset
               </button>
@@ -211,10 +221,12 @@ export function BugsClient({
 
         {bugs.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-            <Bug className="h-8 w-8 text-muted-foreground" />
+            <Bug className="h-8 w-8 text-[var(--gold)]" />
             <div>
-              <p className="text-sm font-medium">No bugs logged yet</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="font-heading text-lg text-[var(--brown)]">
+                No bugs logged yet
+              </p>
+              <p className="script mt-0.5 text-sm">
                 Log defects as you execute test cases to keep track of release
                 risk.
               </p>
@@ -225,50 +237,54 @@ export function BugsClient({
             </Button>
           </div>
         ) : filteredBugs.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-muted-foreground">
+          <div className="px-6 py-10 text-center text-sm text-[var(--ink-soft)]">
             No bugs match the selected filters.
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-[var(--line)]">
             {filteredBugs.map((bug) => (
               <li
                 key={bug.id}
-                className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start sm:justify-between"
+                className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#faf4e8]/70 sm:flex-row sm:items-start sm:justify-between"
               >
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{bug.title}</span>
+                    <span className="font-medium text-[var(--brown)]">
+                      {bug.title}
+                    </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${bugSeverityBadgeClasses[bug.severity]}`}
+                      className={`rounded-full border border-black/[0.04] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${bugSeverityBadgeClasses[bug.severity]}`}
                     >
                       {bugSeverityLabels[bug.severity]}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${bugStatusBadgeClasses[bug.status]}`}
+                      className={`rounded-full border border-black/[0.04] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${bugStatusBadgeClasses[bug.status]}`}
                     >
                       {bugStatusLabels[bug.status]}
                     </span>
                   </div>
                   {bug.description ? (
-                    <p className="line-clamp-2 max-w-3xl whitespace-pre-line text-sm text-muted-foreground">
+                    <p className="line-clamp-2 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-[var(--ink-soft)]">
                       {bug.description}
                     </p>
                   ) : (
-                    <p className="text-sm italic text-muted-foreground">
+                    <p className="font-editorial text-sm italic text-[var(--ink-soft)]">
                       No description or reproduction steps provided.
                     </p>
                   )}
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--ink-soft)]">
                     {bug.test_cases && (
                       <Link
                         href={`/projects/${project.id}/test-cases/${bug.test_cases.id}`}
-                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                        className="inline-flex items-center gap-1 font-medium text-[var(--burgundy)] hover:underline"
                       >
                         {bug.test_cases.title}
                         <ExternalLink className="h-3 w-3" />
                       </Link>
                     )}
-                    <span>Created {formatDateUtc(bug.created_at)}</span>
+                    <span className="font-mono">
+                      Created {formatDateUtc(bug.created_at)}
+                    </span>
                   </div>
                 </div>
 

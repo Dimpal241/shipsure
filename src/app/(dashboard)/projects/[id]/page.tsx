@@ -49,7 +49,7 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-muted-foreground">
+        <div className="script text-sm">
           Loading project details...
         </div>
       }

@@ -49,30 +49,31 @@ export function DeleteRequirementDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="delete-requirement-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(48,37,34,0.55)] p-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 text-card-foreground shadow-lg">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--paper-bright)] p-6 text-[var(--ink)] shadow-[0_40px_80px_-40px_rgba(48,37,34,0.6)] sm:p-7">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#a64d45]/30 text-[#8f3d36]">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
+            <p className="eyebrow">Before you delete</p>
             <h2
               id="delete-requirement-title"
-              className="text-lg font-semibold"
+              className="mt-1.5 font-heading text-2xl text-[var(--brown)]"
             >
               Delete Requirement
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
               Are you sure you want to delete{" "}
-              <span className="font-medium text-foreground">
+              <span className="font-medium text-[var(--brown)]">
                 {requirement.title}
               </span>
               ? Test cases linked to it will be kept, but their requirement
               association will be cleared.
             </p>
             {requirement.test_case_count > 0 && (
-              <p className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-300">
+              <p className="tone-warning mt-2 inline-block rounded px-2 py-1 text-[11px] font-medium">
                 {requirement.test_case_count} test case
                 {requirement.test_case_count === 1 ? "" : "s"} currently link to
                 this requirement.
@@ -84,7 +85,7 @@ export function DeleteRequirementDialog({
         {error && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+            className="tone-critical mt-4 flex items-start gap-2 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>

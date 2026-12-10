@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FolderKanban, LayoutDashboard, Rocket } from "lucide-react";
+import { FolderKanban, LayoutDashboard } from "lucide-react";
 import { LogoutButton } from "@/components/auth/logout-button";
 
 interface AppShellProps {
@@ -20,15 +20,24 @@ export function AppShell({ userEmail, children }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Rocket className="h-4 w-4" />
-              </div>
-              <span className="text-lg font-semibold tracking-tight">
-                ShipSure
+      <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/92 backdrop-blur-md">
+        <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-6 sm:gap-9">
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-2.5"
+              aria-label="ShipSure dashboard"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold)]/70 bg-[var(--brown)] font-heading text-lg italic text-[var(--gold)]">
+                S
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-heading text-[1.3rem] tracking-tight text-[var(--brown)]">
+                  ShipSure
+                </span>
+                <span className="mt-1 hidden text-[9px] uppercase tracking-[0.26em] text-[var(--ink-soft)] sm:block">
+                  The quality ledger
+                </span>
               </span>
             </Link>
 
@@ -42,13 +51,18 @@ export function AppShell({ userEmail, children }: AppShellProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        ? "bg-[#efe4d0] text-[var(--brown)]"
+                        : "text-[var(--ink-soft)] hover:bg-[#f0e7d6] hover:text-[var(--brown)]"
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon
+                      className={`h-4 w-4 ${
+                        isActive ? "text-[var(--burgundy)]" : ""
+                      }`}
+                    />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -57,7 +71,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-muted-foreground sm:inline-block">
+            <span className="hidden max-w-[16rem] truncate font-mono text-[11px] text-[var(--ink-soft)] sm:inline-block">
               {userEmail}
             </span>
             <LogoutButton />
@@ -65,9 +79,19 @@ export function AppShell({ userEmail, children }: AppShellProps) {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
         {children}
       </main>
+
+      <footer className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6">
+        <div className="double-rule mb-4" aria-hidden />
+        <p className="script flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span>ShipSure — a ledger for careful launches.</span>
+          <span className="text-[10px] uppercase not-italic tracking-[0.22em] text-[var(--ink-soft)]">
+            Est. 2026
+          </span>
+        </p>
+      </footer>
     </div>
   );
 }

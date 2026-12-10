@@ -15,6 +15,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/editorial";
 import { DeleteTestCaseDialog } from "./delete-test-case-dialog";
 import {
   CategoryBadge,
@@ -57,16 +58,16 @@ const statusButtonStyles: Record<
   { selected: string; idle: string }
 > = {
   passed: {
-    selected: "border-emerald-600 bg-emerald-600 text-white",
-    idle: "border-border text-foreground hover:border-emerald-600/60 hover:bg-emerald-500/10",
+    selected: "border-[#647b59] bg-[#647b59] text-[#fffdf7]",
+    idle: "border-[var(--line-strong)] text-[var(--brown)] hover:border-[#647b59]/60 hover:bg-[#647b59]/10",
   },
   failed: {
-    selected: "border-destructive bg-destructive text-white",
-    idle: "border-border text-foreground hover:border-destructive/60 hover:bg-destructive/10",
+    selected: "border-[#a64d45] bg-[#a64d45] text-[#fffdf7]",
+    idle: "border-[var(--line-strong)] text-[var(--brown)] hover:border-[#a64d45]/60 hover:bg-[#a64d45]/10",
   },
   blocked: {
-    selected: "border-amber-600 bg-amber-600 text-white",
-    idle: "border-border text-foreground hover:border-amber-600/60 hover:bg-amber-500/10",
+    selected: "border-[#c28a43] bg-[#c28a43] text-[#fffdf7]",
+    idle: "border-[var(--line-strong)] text-[var(--brown)] hover:border-[#c28a43]/60 hover:bg-[#c28a43]/10",
   },
 };
 
@@ -172,33 +173,34 @@ export function TestCaseDetailClient({
       <div>
         <Link
           href={`/projects/${project.id}/test-cases`}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Test Cases
         </Link>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
+      <div className="paper-panel rounded-xl p-6 sm:p-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold tracking-tight">
+            <Eyebrow>Case record</Eyebrow>
+            <div className="mt-2 flex flex-wrap items-center gap-2.5">
+              <h1 className="font-heading text-2xl leading-tight text-[var(--brown)] sm:text-[2rem]">
                 {testCase.title}
               </h1>
               <ExecutionStatusBadge status={latest?.status ?? null} />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               <PriorityBadge priority={testCase.priority} />
               <CategoryBadge category={testCase.category} />
               {testCase.requirements?.title && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                <span className="tone-gold inline-flex items-center gap-1 rounded-full border border-black/[0.04] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em]">
                   <Target className="h-3 w-3" />
                   {testCase.requirements.title}
                 </span>
               )}
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 font-mono text-[11px] text-[var(--ink-soft)]">
               {project.name} · Created {formatDateTimeUtc(testCase.created_at)} ·
               Updated {formatDateTimeUtc(testCase.updated_at)}
             </p>
@@ -227,41 +229,49 @@ export function TestCaseDetailClient({
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="space-y-4 lg:col-span-2">
-          <div className="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
-            <h2 className="text-base font-semibold">Description</h2>
-            <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">
+          <div className="paper-panel rounded-xl p-6">
+            <h2 className="font-heading text-lg text-[var(--brown)]">
+              Description
+            </h2>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[var(--ink-soft)]">
               {testCase.description || "No description provided."}
             </p>
 
-            <h3 className="mt-6 text-sm font-semibold">Preconditions</h3>
-            <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">
+            <h3 className="mt-6 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+              Preconditions
+            </h3>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-[var(--ink)]">
               {testCase.preconditions || "None specified."}
             </p>
 
             <div className="mt-6 flex items-center gap-2">
-              <ListChecks className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold">Test Steps</h3>
+              <ListChecks className="h-4 w-4 text-[var(--burgundy)]" />
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+                Test Steps
+              </h3>
             </div>
             {steps.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="font-editorial mt-2 text-sm italic text-[var(--ink-soft)]">
                 No steps provided.
               </p>
             ) : (
-              <ol className="mt-3 space-y-2">
+              <ol className="mt-3 space-y-2.5">
                 {steps.map((step, index) => (
                   <li key={`${index}-${step}`} className="flex gap-3 text-sm">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--gold)]/50 text-[11px] font-semibold text-[#7d612f]">
                       {index + 1}
                     </span>
-                    <span className="pt-0.5">{step}</span>
+                    <span className="pt-0.5 text-[var(--ink)]">{step}</span>
                   </li>
                 ))}
               </ol>
             )}
 
-            <div className="mt-6 rounded-lg border border-border bg-muted/30 p-4">
-              <h3 className="text-sm font-semibold">Expected Result</h3>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">
+            <div className="paper-inset mt-6 rounded-lg p-4">
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+                Expected Result
+              </h3>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-[var(--ink)]">
                 {testCase.expected_result}
               </p>
             </div>
@@ -269,28 +279,32 @@ export function TestCaseDetailClient({
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
+          <div className="paper-panel rounded-xl p-6">
             <div className="flex items-center gap-2">
-              <ClipboardCheck className="h-4 w-4 text-primary" />
-              <h2 className="text-base font-semibold">Execute Test</h2>
+              <ClipboardCheck className="h-4 w-4 text-[var(--burgundy)]" />
+              <h2 className="font-heading text-lg text-[var(--brown)]">
+                Execute Test
+              </h2>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="script mt-1 text-xs">
               Every submission appends a new execution record. Previous results
               are never overwritten.
             </p>
 
-            <div className="mt-4 rounded-lg border border-border p-3 text-xs">
+            <div className="paper-inset mt-4 rounded-lg p-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Latest result</span>
+                <span className="text-[var(--ink-soft)]">Latest result</span>
                 <ExecutionStatusBadge status={latest?.status ?? null} />
               </div>
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-muted-foreground">
+                <span className="text-[var(--ink-soft)]">
                   Total execution records
                 </span>
-                <span className="font-semibold">{metrics.totalExecutions}</span>
+                <span className="serif-number text-base text-[var(--brown)]">
+                  {metrics.totalExecutions}
+                </span>
               </div>
-              <p className="mt-2 border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
+              <p className="mt-2 border-t border-[var(--line)] pt-2 text-[11px] text-[var(--ink-soft)]">
                 Historical: {metrics.historicalPassed} passed ·{" "}
                 {metrics.historicalFailed} failed · {metrics.historicalBlocked}{" "}
                 blocked
@@ -300,7 +314,7 @@ export function TestCaseDetailClient({
             {executionError && (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                className="tone-critical mt-4 flex items-start gap-2 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{executionError}</span>
@@ -309,7 +323,9 @@ export function TestCaseDetailClient({
 
             <form onSubmit={handleRecordExecution} className="mt-4 space-y-4">
               <fieldset className="space-y-2">
-                <legend className="text-sm font-medium">Result</legend>
+                <legend className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+                  Result
+                </legend>
                 <div className="grid grid-cols-3 gap-2">
                   {testExecutionStatusValues.map((value) => {
                     const isSelected = status === value;
@@ -334,7 +350,10 @@ export function TestCaseDetailClient({
               </fieldset>
 
               <div className="space-y-1.5">
-                <label htmlFor="execution-notes" className="text-sm font-medium">
+                <label
+                  htmlFor="execution-notes"
+                  className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]"
+                >
                   Execution Notes
                 </label>
                 <textarea
@@ -345,7 +364,7 @@ export function TestCaseDetailClient({
                   onChange={(e) => setNotes(e.target.value)}
                   disabled={isExecuting}
                   placeholder="What happened during this run?"
-                  className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                  className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
                 />
               </div>
 
@@ -362,9 +381,11 @@ export function TestCaseDetailClient({
             </form>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-5 text-xs text-muted-foreground shadow-xs">
-            <p className="font-medium text-foreground">Append-only history</p>
-            <p className="mt-1">
+          <div className="rounded-xl border border-[var(--line)] border-l-2 border-l-[var(--gold)] bg-[#faf4e8]/70 p-5 text-[11px] leading-relaxed text-[var(--ink-soft)]">
+            <p className="font-semibold uppercase tracking-[0.12em] text-[var(--brown)]">
+              Append-only history
+            </p>
+            <p className="mt-1.5">
               Test executions cannot be edited or deleted through the
               application. Test cases with execution history cannot be deleted.
             </p>
@@ -372,13 +393,15 @@ export function TestCaseDetailClient({
         </section>
       </div>
 
-      <section className="rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="flex flex-col justify-between gap-2 border-b border-border/60 p-5 sm:flex-row sm:items-center">
+      <section className="paper-panel rounded-xl">
+        <div className="flex flex-col justify-between gap-2 border-b border-[var(--line)] p-5 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <History className="h-4 w-4 text-primary" />
-            <h2 className="text-base font-semibold">Execution History</h2>
+            <History className="h-4 w-4 text-[var(--burgundy)]" />
+            <h2 className="font-heading text-lg text-[var(--brown)]">
+              Execution History
+            </h2>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[11px] text-[var(--ink-soft)]">
             {executions.length} execution record
             {executions.length === 1 ? "" : "s"} · latest status shown above
           </p>
@@ -386,45 +409,47 @@ export function TestCaseDetailClient({
 
         {executions.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-sm font-medium">No executions recorded yet</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="font-heading text-lg text-[var(--brown)]">
+              No executions recorded yet
+            </p>
+            <p className="script mt-1 text-sm">
               Run this test to create the first immutable execution record.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
+              <thead className="border-b border-[var(--line)] bg-[#f4ebda] text-[10px] uppercase tracking-[0.14em] text-[var(--ink-soft)]">
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-medium">
+                  <th scope="col" className="px-5 py-3 font-semibold">
                     Result
                   </th>
-                  <th scope="col" className="px-5 py-3 font-medium">
+                  <th scope="col" className="px-5 py-3 font-semibold">
                     Notes
                   </th>
-                  <th scope="col" className="px-5 py-3 font-medium">
+                  <th scope="col" className="px-5 py-3 font-semibold">
                     Executed By
                   </th>
-                  <th scope="col" className="px-5 py-3 font-medium">
+                  <th scope="col" className="px-5 py-3 font-semibold">
                     Executed At
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/60">
+              <tbody className="divide-y divide-[var(--line)]">
                 {executions.map((execution) => (
                   <tr key={execution.id}>
                     <td className="px-5 py-3">
                       <ExecutionStatusBadge status={execution.status} />
                     </td>
-                    <td className="max-w-md px-5 py-3 text-sm text-muted-foreground">
+                    <td className="max-w-md px-5 py-3 text-sm text-[var(--ink-soft)]">
                       <span className="whitespace-pre-wrap break-words">
                         {execution.execution_notes || "—"}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-xs text-muted-foreground">
+                    <td className="px-5 py-3 font-mono text-[11px] text-[var(--ink-soft)]">
                       {executedByLabel(execution)}
                     </td>
-                    <td className="whitespace-nowrap px-5 py-3 text-xs text-muted-foreground">
+                    <td className="whitespace-nowrap px-5 py-3 font-mono text-[11px] text-[var(--ink-soft)]">
                       {formatDateTimeUtc(execution.executed_at)}
                     </td>
                   </tr>

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth/auth-form";
+import { AuthShell } from "@/components/auth/auth-shell";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getAuthenticatedUser } from "@/lib/supabase/server";
 
@@ -27,14 +28,14 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4 py-12">
+    <AuthShell>
       <Suspense
         fallback={
-          <div className="text-sm text-muted-foreground">Loading...</div>
+          <p className="script text-center text-sm">Preparing the ledger...</p>
         }
       >
         <LoginContent searchParams={searchParams} />
       </Suspense>
-    </main>
+    </AuthShell>
   );
 }

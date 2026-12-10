@@ -15,15 +15,15 @@ export const bugStatusLabels: Record<BugStatus, string> = {
 };
 
 export const bugSeverityBadgeClasses: Record<BugSeverity, string> = {
-  critical: "bg-red-500/10 text-red-700 dark:text-red-300",
-  high: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
-  medium: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  low: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  critical: "tone-critical",
+  high: "tone-terracotta",
+  medium: "tone-warning",
+  low: "tone-success",
 };
 
 export const bugStatusBadgeClasses: Record<BugStatus, string> = {
-  open: "bg-red-500/10 text-red-700 dark:text-red-300",
-  in_progress: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
-  resolved: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  closed: "bg-muted text-muted-foreground",
+  open: "tone-critical",
+  in_progress: "tone-burgundy",
+  resolved: "tone-success",
+  closed: "tone-muted",
 };

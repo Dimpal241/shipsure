@@ -9,7 +9,6 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  Rocket,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
@@ -124,28 +123,48 @@ export function AuthForm({
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
-      <div className="mb-6 flex flex-col items-center text-center">
-        <Link href="/" className="mb-3 flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Rocket className="h-4 w-4" />
-          </div>
-          <span className="text-xl font-semibold tracking-tight">ShipSure</span>
+    <div className="w-full rounded-2xl border border-[var(--line)] bg-[var(--paper-bright)] p-6 text-[var(--ink)] shadow-[0_24px_48px_-42px_rgba(59,37,35,0.55)] sm:p-8">
+      <div className="grid grid-cols-2 gap-1 rounded-full border border-[var(--line)] bg-[#f3ead9] p-1 text-center">
+        <Link
+          href="/login"
+          aria-current={!isSignup ? "page" : undefined}
+          className={`rounded-full px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+            !isSignup
+              ? "bg-[var(--paper-bright)] text-[var(--brown)] shadow-sm"
+              : "text-[var(--ink-soft)] hover:text-[var(--brown)]"
+          }`}
+        >
+          Sign in
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {isSignup ? "Create your account" : "Welcome back"}
+        <Link
+          href="/signup"
+          aria-current={isSignup ? "page" : undefined}
+          className={`rounded-full px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+            isSignup
+              ? "bg-[var(--paper-bright)] text-[var(--brown)] shadow-sm"
+              : "text-[var(--ink-soft)] hover:text-[var(--brown)]"
+          }`}
+        >
+          Create account
+        </Link>
+      </div>
+
+      <div className="mb-7 mt-8">
+        <p className="eyebrow">{isSignup ? "New reader" : "Welcome back"}</p>
+        <h1 className="mt-3 font-heading text-[2rem] leading-tight text-[var(--brown)]">
+          {isSignup ? "Begin your ledger." : "Return to the ledger."}
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="script mt-1.5 text-sm">
           {isSignup
-            ? "Sign up to start managing your test suites and release readiness."
-            : "Sign in to access your ShipSure testing workspace."}
+            ? "Open an account and start recording your quality story."
+            : "Sign in to pick up your test suites and release notes."}
         </p>
       </div>
 
       {!supabaseConfigured && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300"
+          className="tone-warning mb-4 flex items-start gap-2.5 rounded-lg border border-[#c28a43]/25 p-3 text-xs"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
@@ -160,7 +179,7 @@ export function AuthForm({
       {formError && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+          className="tone-critical mb-4 flex items-start gap-2.5 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{formError}</span>
@@ -170,7 +189,7 @@ export function AuthForm({
       {successMessage && (
         <div
           role="status"
-          className="mb-4 flex items-start gap-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300"
+          className="tone-success mb-4 flex items-start gap-2.5 rounded-lg border border-[#647b59]/25 p-3 text-sm"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{successMessage}</span>
@@ -179,7 +198,7 @@ export function AuthForm({
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-sm font-medium">
+          <label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
             Email
           </label>
           <input
@@ -192,15 +211,15 @@ export function AuthForm({
             placeholder="you@example.com"
             disabled={isSubmitting}
             aria-invalid={Boolean(fieldErrors.email)}
-            className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-11 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3.5 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:cursor-not-allowed disabled:opacity-50"
           />
           {fieldErrors.email && (
-            <p className="text-xs text-destructive">{fieldErrors.email}</p>
+            <p className="text-xs text-[#8f3d36]">{fieldErrors.email}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="password" className="text-sm font-medium">
+          <label htmlFor="password" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
             Password
           </label>
           <div className="relative">
@@ -214,13 +233,13 @@ export function AuthForm({
               placeholder={isSignup ? "At least 8 characters" : "Enter password"}
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.password)}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 pr-10 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-11 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3.5 py-2 pr-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:cursor-not-allowed disabled:opacity-50"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--ink-soft)] hover:text-[var(--brown)]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -230,13 +249,13 @@ export function AuthForm({
             </button>
           </div>
           {fieldErrors.password && (
-            <p className="text-xs text-destructive">{fieldErrors.password}</p>
+            <p className="text-xs text-[#8f3d36]">{fieldErrors.password}</p>
           )}
         </div>
 
         {isSignup && (
           <div className="space-y-1.5">
-            <label htmlFor="confirmPassword" className="text-sm font-medium">
+            <label htmlFor="confirmPassword" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
               Confirm Password
             </label>
             <div className="relative">
@@ -250,7 +269,7 @@ export function AuthForm({
                 placeholder="Re-enter your password"
                 disabled={isSubmitting}
                 aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 pr-10 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3.5 py-2 pr-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:cursor-not-allowed disabled:opacity-50"
               />
               <button
                 type="button"
@@ -260,7 +279,7 @@ export function AuthForm({
                     ? "Hide confirm password"
                     : "Show confirm password"
                 }
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--ink-soft)] hover:text-[var(--brown)]"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -270,14 +289,19 @@ export function AuthForm({
               </button>
             </div>
             {fieldErrors.confirmPassword && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.confirmPassword}
               </p>
             )}
           </div>
         )}
 
-        <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          className="w-full bg-[var(--terracotta)] text-[#fffdf7] shadow-none hover:bg-[#a86d59] focus-visible:ring-[var(--gold)]/50"
+          size="lg"
+          disabled={isSubmitting}
+        >
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -291,14 +315,9 @@ export function AuthForm({
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
-        {isSignup ? "Already have an account? " : "Don\u2019t have an account? "}
-        <Link
-          href={isSignup ? "/login" : "/signup"}
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          {isSignup ? "Sign in" : "Sign up"}
-        </Link>
+      <div className="double-rule mt-8 mb-4" aria-hidden />
+      <p className="text-center text-[11px] uppercase tracking-[0.16em] text-[var(--ink-soft)]">
+        Secured by Supabase Auth
       </p>
     </div>
   );

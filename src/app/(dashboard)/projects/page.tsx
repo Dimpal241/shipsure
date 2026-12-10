@@ -19,7 +19,7 @@ export default function ProjectsPage() {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-muted-foreground">Loading projects...</div>
+        <div className="script text-sm">Loading projects...</div>
       }
     >
       <ProjectsListContent />

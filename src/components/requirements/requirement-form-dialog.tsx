@@ -102,18 +102,24 @@ export function RequirementFormDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="requirement-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(48,37,34,0.55)] p-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-lg rounded-xl border border-border bg-card p-6 text-card-foreground shadow-lg">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 id="requirement-dialog-title" className="text-lg font-semibold">
-            {isEdit ? "Edit Requirement" : "New Requirement"}
-          </h2>
+      <div className="max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper-bright)] p-6 text-[var(--ink)] shadow-[0_40px_80px_-40px_rgba(48,37,34,0.6)] sm:p-7">
+        <div className="mb-5 flex items-start justify-between">
+          <div>
+            <p className="eyebrow">{isEdit ? "Revise brief" : "New brief"}</p>
+            <h2
+              id="requirement-dialog-title"
+              className="mt-1.5 font-heading text-2xl text-[var(--brown)]"
+            >
+              {isEdit ? "Edit Requirement" : "New Requirement"}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="rounded-md p-1 text-[var(--ink-soft)] hover:bg-[#efe5d2] hover:text-[var(--brown)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -122,7 +128,7 @@ export function RequirementFormDialog({
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+            className="tone-critical mb-4 flex items-start gap-2 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{formError}</span>
@@ -131,8 +137,8 @@ export function RequirementFormDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <label htmlFor="requirement-title" className="text-sm font-medium">
-              Title <span className="text-destructive">*</span>
+            <label htmlFor="requirement-title" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+              Title <span className="text-[#8f3d36]">*</span>
             </label>
             <input
               id="requirement-title"
@@ -142,17 +148,17 @@ export function RequirementFormDialog({
               placeholder="e.g. User can export the readiness report as PDF"
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.title)}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.title && (
-              <p className="text-xs text-destructive">{fieldErrors.title}</p>
+              <p className="text-xs text-[#8f3d36]">{fieldErrors.title}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="requirement-description"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
               Description
             </label>
@@ -163,10 +169,10 @@ export function RequirementFormDialog({
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Describe the expected behavior and acceptance criteria..."
               disabled={isSubmitting}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.description && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.description}
               </p>
             )}
@@ -175,7 +181,7 @@ export function RequirementFormDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="requirement-priority"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
               Priority
             </label>
@@ -186,7 +192,7 @@ export function RequirementFormDialog({
                 setPriority(event.target.value as RequirementPriority)
               }
               disabled={isSubmitting}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>

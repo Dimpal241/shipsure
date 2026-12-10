@@ -70,25 +70,30 @@ export function buildReadinessReportHtml(input: ReportHtmlInput): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ShipSure Release Readiness Report — ${escapeHtml(input.projectName)}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; margin: 0; background: #f8fafc; }
-  .page { max-width: 860px; margin: 0 auto; padding: 40px 32px; background: #ffffff; }
-  h1 { font-size: 26px; margin: 0 0 4px; }
-  h2 { font-size: 16px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
-  .brand { font-size: 13px; font-weight: 700; color: #4f46e5; letter-spacing: 0.08em; text-transform: uppercase; }
-  .meta { color: #64748b; font-size: 13px; margin-top: 4px; }
-  .decision { display: inline-block; padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 18px; margin-top: 14px; }
-  .go { background: #dcfce7; color: #166534; }
-  .nogo { background: #fee2e2; color: #991b1b; }
-  .score { font-size: 46px; font-weight: 800; margin: 8px 0 0; }
+  :root { --paper: #f5f0e7; --paper-bright: #fffdf7; --ink: #302522; --ink-soft: #8a7970; --brown: #3b2523; --burgundy: #70433f; --gold: #c5a36a; --line: #e4d8c3; --olive: #4d5f43; --critical: #8f3d36; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); margin: 0; background: var(--paper); }
+  .page { max-width: 860px; margin: 32px auto; padding: 48px 44px; background: var(--paper-bright); border: 1px solid var(--line); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 34px; line-height: 1.15; margin: 6px 0 6px; color: var(--brown); }
+  h2 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin: 32px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--burgundy); }
+  .meta { color: var(--ink-soft); font-size: 12px; font-family: "SFMono-Regular", Consolas, monospace; margin-top: 2px; }
+  .rule { height: 1px; background: var(--line); margin: 18px 0 0; position: relative; }
+  .rule::after { content: ""; position: absolute; left: 0; top: 3px; width: 100%; height: 1px; background: var(--gold); opacity: 0.45; }
+  .decision { display: inline-block; padding: 9px 22px; border-radius: 4px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 22px; letter-spacing: 0.06em; margin-top: 18px; border: 1px solid; }
+  .go { background: #eef1e8; border-color: #b9c4ae; color: var(--olive); }
+  .nogo { background: #f8eeea; border-color: #d3ada4; color: var(--critical); }
+  .score { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 48px; line-height: 1; margin: 14px 0 0; color: var(--brown); }
+  p { font-size: 14px; line-height: 1.65; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-  th { color: #475569; font-weight: 600; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-soft); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; }
   .metrics th { width: 22%; }
-  ul { margin: 6px 0 0 18px; padding: 0; font-size: 14px; }
-  li { margin-bottom: 6px; }
-  .blocker { color: #991b1b; }
-  .footer { margin-top: 36px; border-top: 1px solid #e2e8f0; padding-top: 12px; color: #94a3b8; font-size: 11px; }
-  @media print { body { background: #fff; } .page { padding: 0; } }
+  ul { margin: 6px 0 0 18px; padding: 0; font-size: 14px; line-height: 1.6; }
+  li { margin-bottom: 7px; }
+  .blocker { color: var(--critical); }
+  .footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--ink-soft); font-size: 11px; line-height: 1.6; }
+  @media print { body { background: #fff; } .page { margin: 0; border: 0; padding: 0; } }
 </style>
 </head>
 <body>
@@ -96,8 +101,9 @@ export function buildReadinessReportHtml(input: ReportHtmlInput): string {
   <div class="brand">ShipSure — Release Readiness Report</div>
   <h1>${escapeHtml(input.projectName)}</h1>
   <div class="meta">Generated ${escapeHtml(input.createdAt)}${input.projectDescription ? ` · ${escapeHtml(input.projectDescription.slice(0, 400))}` : ""}</div>
+  <div class="rule"></div>
   <div class="decision ${input.decision === "GO" ? "go" : "nogo"}">${input.decision === "GO" ? "GO" : "NO-GO"}</div>
-  <div class="score">${input.score}<span style="font-size:16px;color:#64748b">/100</span></div>
+  <div class="score">${input.score}<span style="font-family:Inter,sans-serif;font-size:16px;font-weight:400;color:var(--ink-soft)">/100</span></div>
 
   <h2>Executive Summary</h2>
   <p>${escapeHtml(input.summary)}</p>

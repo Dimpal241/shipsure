@@ -97,18 +97,24 @@ export function BugFormDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="bug-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(48,37,34,0.55)] p-4 backdrop-blur-[2px]"
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-lg">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 id="bug-dialog-title" className="text-lg font-semibold">
-            {isEdit ? "Edit Bug" : "Log New Bug"}
-          </h2>
+      <div className="max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper-bright)] p-6 text-[var(--ink)] shadow-[0_40px_80px_-40px_rgba(48,37,34,0.6)] sm:p-7">
+        <div className="mb-5 flex items-start justify-between">
+          <div>
+            <p className="eyebrow">{isEdit ? "Revise errata" : "New errata"}</p>
+            <h2
+              id="bug-dialog-title"
+              className="mt-1.5 font-heading text-2xl text-[var(--brown)]"
+            >
+              {isEdit ? "Edit Bug" : "Log New Bug"}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="rounded-md p-1 text-[var(--ink-soft)] hover:bg-[#efe5d2] hover:text-[var(--brown)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -117,7 +123,7 @@ export function BugFormDialog({
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+            className="tone-critical mb-4 flex items-start gap-2 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{formError}</span>
@@ -126,8 +132,8 @@ export function BugFormDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <label htmlFor="bug-title" className="text-sm font-medium">
-              Title <span className="text-destructive">*</span>
+            <label htmlFor="bug-title" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+              Title <span className="text-[#8f3d36]">*</span>
             </label>
             <input
               id="bug-title"
@@ -137,15 +143,15 @@ export function BugFormDialog({
               placeholder="e.g. Readiness score not updating after new execution"
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.title)}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.title && (
-              <p className="text-xs text-destructive">{fieldErrors.title}</p>
+              <p className="text-xs text-[#8f3d36]">{fieldErrors.title}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="bug-description" className="text-sm font-medium">
+            <label htmlFor="bug-description" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
               Description &amp; Reproduction Steps
             </label>
             <textarea
@@ -155,10 +161,10 @@ export function BugFormDialog({
               onChange={(event) => setDescription(event.target.value)}
               placeholder={"Steps to reproduce:\n1. ...\n2. ...\n\nExpected:\n...\n\nActual:\n..."}
               disabled={isSubmitting}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.description && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.description}
               </p>
             )}
@@ -166,7 +172,7 @@ export function BugFormDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="bug-severity" className="text-sm font-medium">
+              <label htmlFor="bug-severity" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
                 Severity
               </label>
               <select
@@ -176,7 +182,7 @@ export function BugFormDialog({
                   setSeverity(event.target.value as BugSeverity)
                 }
                 disabled={isSubmitting}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
               >
                 <option value="critical">Critical</option>
                 <option value="high">High</option>
@@ -186,7 +192,7 @@ export function BugFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="bug-status" className="text-sm font-medium">
+              <label htmlFor="bug-status" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
                 Status
               </label>
               <select
@@ -194,7 +200,7 @@ export function BugFormDialog({
                 value={status}
                 onChange={(event) => setStatus(event.target.value as BugStatus)}
                 disabled={isSubmitting}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
               >
                 <option value="open">Open</option>
                 <option value="in_progress">In Progress</option>
@@ -205,7 +211,7 @@ export function BugFormDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="bug-test-case" className="text-sm font-medium">
+            <label htmlFor="bug-test-case" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
               Linked Test Case
             </label>
             <select
@@ -213,7 +219,7 @@ export function BugFormDialog({
               value={testCaseId}
               onChange={(event) => setTestCaseId(event.target.value)}
               disabled={isSubmitting}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             >
               <option value="">No linked test case</option>
               {testCases.map((testCase) => (
@@ -223,7 +229,7 @@ export function BugFormDialog({
               ))}
             </select>
             {fieldErrors.test_case_id && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.test_case_id}
               </p>
             )}

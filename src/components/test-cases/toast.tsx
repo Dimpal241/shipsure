@@ -27,10 +27,10 @@ export function Toast({ toast, onDismiss }: ToastProps) {
   return (
     <div
       role={isError ? "alert" : "status"}
-      className={`fixed bottom-5 right-5 z-[70] flex w-[calc(100%-2.5rem)] max-w-sm items-start gap-2.5 rounded-lg border p-3.5 text-sm shadow-lg ${
+      className={`fixed bottom-5 right-5 z-[70] flex w-[calc(100%-2.5rem)] max-w-sm items-start gap-2.5 rounded-lg border p-3.5 text-sm shadow-[0_24px_48px_-32px_rgba(48,37,34,0.65)] ${
         isError
-          ? "border-destructive/40 bg-card text-destructive"
-          : "border-emerald-500/40 bg-card text-emerald-700 dark:text-emerald-300"
+          ? "tone-critical border-[#a64d45]/30"
+          : "tone-success border-[#647b59]/30"
       }`}
     >
       {isError ? (
@@ -43,7 +43,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="rounded p-0.5 opacity-70 transition-opacity hover:bg-black/5 hover:opacity-100"
       >
         <X className="h-3.5 w-3.5" />
       </button>

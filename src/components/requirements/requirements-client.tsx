@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/editorial";
 import { Toast, type ToastMessage } from "@/components/test-cases/toast";
 import { formatDateUtc } from "@/lib/date-format";
 import {
@@ -86,59 +87,62 @@ export function RequirementsClient({
       <div>
         <Link
           href={`/projects/${project.id}`}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to {project.name}
         </Link>
       </div>
 
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs sm:flex-row sm:items-start">
+      <div className="paper-panel flex flex-col justify-between gap-5 rounded-xl p-6 sm:flex-row sm:items-start">
         <div>
-          <div className="flex items-center gap-2">
-            <ListChecks className="h-5 w-5 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight">Requirements</h1>
+          <Eyebrow>The brief</Eyebrow>
+          <div className="mt-2 flex items-center gap-2.5">
+            <ListChecks className="h-5 w-5 text-[var(--burgundy)]" />
+            <h1 className="font-heading text-3xl leading-tight text-[var(--brown)]">
+              Requirements
+            </h1>
           </div>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          <p className="script mt-1 max-w-2xl text-sm">
             Track the behaviors this project must satisfy. Requirements can be
             selected as input for AI test case generation.
           </p>
-          <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <span>
-              <span className="font-semibold text-foreground">
+          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-xs text-[var(--ink-soft)]">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {summary.total}
-              </span>{" "}
+              </span>
               total
             </span>
-            <span>
-              <span className="font-semibold text-foreground">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {summary.covered}
-              </span>{" "}
+              </span>
               covered by test cases
             </span>
-            <span>
-              <span className="font-semibold text-foreground">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {summary.coveragePercent === null
                   ? "N/A"
                   : `${summary.coveragePercent}%`}
-              </span>{" "}
+              </span>
               coverage
             </span>
-            <span>
-              <span className="font-semibold text-foreground">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="serif-number text-lg text-[var(--brown)]">
                 {summary.linkedTestCases}
-              </span>{" "}
+              </span>
               linked test cases
             </span>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Link
             href={`/projects/${project.id}/test-cases`}
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-3.5 w-3.5 text-[var(--burgundy)]" />
             Generate Test Cases
           </Link>
           <Button size="sm" onClick={() => setShowCreateDialog(true)}>
@@ -148,12 +152,14 @@ export function RequirementsClient({
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-        <div className="flex items-center justify-between border-b border-border px-5 py-3">
-          <h2 className="text-sm font-semibold">All Requirements</h2>
+      <section className="paper-panel overflow-hidden rounded-xl">
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-3">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
+            All Requirements
+          </h2>
           <Link
             href={`/projects/${project.id}/test-cases`}
-            className="text-xs font-medium text-primary hover:underline"
+            className="gold-link"
           >
             Manage test cases
           </Link>
@@ -161,10 +167,12 @@ export function RequirementsClient({
 
         {requirements.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-            <ListChecks className="h-8 w-8 text-muted-foreground" />
+            <ListChecks className="h-8 w-8 text-[var(--gold)]" />
             <div>
-              <p className="text-sm font-medium">No requirements yet</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="font-heading text-lg text-[var(--brown)]">
+                No requirements yet
+              </p>
+              <p className="script mt-0.5 text-sm">
                 Add a requirement to describe expected behavior, then generate
                 test cases from it.
               </p>
@@ -175,37 +183,41 @@ export function RequirementsClient({
             </Button>
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-[var(--line)]">
             {requirements.map((requirement) => (
               <li
                 key={requirement.id}
-                className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start sm:justify-between"
+                className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#faf4e8]/70 sm:flex-row sm:items-start sm:justify-between"
               >
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{requirement.title}</span>
+                    <span className="font-medium text-[var(--brown)]">
+                      {requirement.title}
+                    </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${requirementPriorityBadgeClasses[requirement.priority]}`}
+                      className={`rounded-full border border-black/[0.04] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${requirementPriorityBadgeClasses[requirement.priority]}`}
                     >
                       {requirementPriorityLabels[requirement.priority]}
                     </span>
                   </div>
                   {requirement.description ? (
-                    <p className="line-clamp-2 max-w-3xl text-sm text-muted-foreground">
+                    <p className="line-clamp-2 max-w-3xl text-sm leading-relaxed text-[var(--ink-soft)]">
                       {requirement.description}
                     </p>
                   ) : (
-                    <p className="text-sm italic text-muted-foreground">
+                    <p className="font-editorial text-sm italic text-[var(--ink-soft)]">
                       No description provided.
                     </p>
                   )}
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--ink-soft)]">
                     <span className="inline-flex items-center gap-1">
                       <ClipboardCheck className="h-3 w-3" />
                       {requirement.test_case_count} test case
                       {requirement.test_case_count === 1 ? "" : "s"}
                     </span>
-                    <span>Created {formatDateUtc(requirement.created_at)}</span>
+                    <span className="font-mono">
+                      Created {formatDateUtc(requirement.created_at)}
+                    </span>
                   </div>
                 </div>
 

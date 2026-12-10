@@ -24,7 +24,7 @@ export default function DashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+        <div className="flex min-h-screen items-center justify-center text-sm text-[var(--ink-soft)]">
           Loading workspace...
         </div>
       }

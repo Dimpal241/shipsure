@@ -10,19 +10,19 @@ import {
 } from "@/lib/test-cases/labels";
 
 const badgeBase =
-  "inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium";
+  "inline-flex shrink-0 items-center rounded-full border border-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium";
 
 const priorityStyles: Record<TestCasePriority, string> = {
-  critical: "bg-destructive/10 text-destructive",
-  high: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  medium: "bg-primary/10 text-primary",
-  low: "bg-muted text-muted-foreground",
+  critical: "tone-critical",
+  high: "tone-warning",
+  medium: "tone-burgundy",
+  low: "tone-muted",
 };
 
 const statusStyles: Record<TestExecutionStatus, string> = {
-  passed: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  failed: "bg-destructive/10 text-destructive",
-  blocked: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  passed: "tone-success",
+  failed: "tone-critical",
+  blocked: "tone-warning",
 };
 
 export function PriorityBadge({ priority }: { priority: TestCasePriority }) {
@@ -35,7 +35,7 @@ export function PriorityBadge({ priority }: { priority: TestCasePriority }) {
 
 export function CategoryBadge({ category }: { category: TestCaseCategory }) {
   return (
-    <span className={`${badgeBase} bg-muted text-muted-foreground`}>
+    <span className={`${badgeBase} tone-muted`}>
       {categoryLabels[category]}
     </span>
   );
@@ -48,9 +48,7 @@ export function ExecutionStatusBadge({
 }) {
   if (!status) {
     return (
-      <span className={`${badgeBase} bg-muted text-muted-foreground`}>
-        Not executed
-      </span>
+      <span className={`${badgeBase} tone-muted`}>Not executed</span>
     );
   }
 

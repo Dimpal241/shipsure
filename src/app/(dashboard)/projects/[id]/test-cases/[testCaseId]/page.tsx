@@ -49,7 +49,7 @@ export default function TestCaseDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-muted-foreground">
+        <div className="script text-sm">
           Loading test case details...
         </div>
       }

@@ -30,15 +30,16 @@ export function ReportView({ project, report }: ReportViewProps) {
         <div>
           <Link
             href={`/projects/${project.id}/readiness`}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Release Readiness
           </Link>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">
+          <p className="eyebrow mt-3">Filed report</p>
+          <h1 className="mt-1.5 font-heading text-[1.75rem] tracking-tight text-[var(--brown)] sm:text-3xl">
             Release Readiness Report
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 font-mono text-[11px] text-[var(--ink-soft)]">
             {project.name} · Generated {formatDateUtc(report.created_at)}
           </p>
         </div>
@@ -50,44 +51,44 @@ export function ReportView({ project, report }: ReportViewProps) {
       </div>
 
       <section
-        className={`rounded-xl border p-6 shadow-xs ${
+        className={`rounded-2xl border p-6 ${
           isGo
-            ? "border-emerald-500/40 bg-emerald-500/5"
-            : "border-destructive/40 bg-destructive/5"
+            ? "border-[#647b59]/35 bg-[#f2f4ec]"
+            : "border-[#a64d45]/35 bg-[#f8eeea]"
         }`}
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             {isGo ? (
-              <ShieldCheck className="h-9 w-9 text-emerald-600" />
+              <ShieldCheck className="h-9 w-9 text-[#4d5f43]" />
             ) : (
-              <ShieldX className="h-9 w-9 text-destructive" />
+              <ShieldX className="h-9 w-9 text-[#8f3d36]" />
             )}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
                 Decision
               </p>
               <p
-                className={`text-3xl font-extrabold tracking-tight ${
-                  isGo ? "text-emerald-600" : "text-destructive"
+                className={`font-heading text-4xl tracking-tight ${
+                  isGo ? "text-[#4d5f43]" : "text-[#8f3d36]"
                 }`}
               >
                 {isGo ? "GO" : "NO-GO"}
               </p>
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-xs font-medium text-muted-foreground">
+          <div className="text-left sm:text-right">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               Readiness score
             </p>
-            <p className="text-4xl font-extrabold tracking-tight">
+            <p className="serif-number text-4xl font-semibold text-[var(--brown)]">
               {report.readiness_score}
-              <span className="text-base font-semibold text-muted-foreground">
+              <span className="ml-0.5 font-sans text-base font-medium text-[var(--ink-soft)]">
                 /100
               </span>
             </p>
             {snapshot && (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-[var(--ink-soft)]">
                 GO threshold: {snapshot.threshold}
               </p>
             )}
@@ -95,9 +96,11 @@ export function ReportView({ project, report }: ReportViewProps) {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
-        <h2 className="text-base font-semibold">Executive Summary</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <section className="paper-panel rounded-xl p-5">
+        <h2 className="font-heading text-lg text-[var(--brown)]">
+          Executive Summary
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
           {report.summary || "No summary recorded."}
         </p>
       </section>
@@ -105,20 +108,29 @@ export function ReportView({ project, report }: ReportViewProps) {
       {snapshot && (
         <section className="grid gap-4 md:grid-cols-3">
           {snapshot.factors.map((factor) => (
-            <div
-              key={factor.key}
-              className="rounded-xl border border-border bg-card p-5 shadow-xs"
-            >
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold">{factor.label}</h2>
-                <span className="text-xs font-medium text-muted-foreground">
+            <div key={factor.key} className="paper-panel rounded-xl p-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                  {factor.label}
+                </h2>
+                <span className="font-mono text-[11px] text-[var(--ink-soft)]">
                   {factor.points} / {factor.maxPoints} pts
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-bold">
+              <p className="serif-number mt-2 text-3xl font-semibold text-[var(--brown)]">
                 {formatPercent(factor.valuePercent)}
               </p>
-              <p className="mt-2 text-xs text-muted-foreground">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#e9dfcb]">
+                <div
+                  className="h-full rounded-full bg-[var(--gold)]"
+                  style={{
+                    width: `${Math.round(
+                      (factor.points / factor.maxPoints) * 100
+                    )}%`,
+                  }}
+                />
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-[var(--ink-soft)]">
                 {factor.detail}
               </p>
             </div>
@@ -127,8 +139,10 @@ export function ReportView({ project, report }: ReportViewProps) {
       )}
 
       {snapshot && (
-        <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
-          <h2 className="text-base font-semibold">Quality Metrics</h2>
+        <section className="paper-panel rounded-xl p-5">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
+            Quality Metrics
+          </h2>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {[
               {
@@ -152,14 +166,13 @@ export function ReportView({ project, report }: ReportViewProps) {
                 value: snapshot.counts.criticalUnresolvedBugs,
               },
             ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-lg border border-border p-3"
-              >
-                <p className="text-xs font-medium text-muted-foreground">
+              <div key={item.label} className="paper-inset rounded-lg p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-soft)]">
                   {item.label}
                 </p>
-                <p className="mt-1 text-xl font-bold">{item.value}</p>
+                <p className="serif-number mt-1 text-xl font-semibold text-[var(--brown)]">
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
@@ -167,8 +180,8 @@ export function ReportView({ project, report }: ReportViewProps) {
       )}
 
       {snapshot && snapshot.blockingReasons.length > 0 && (
-        <section className="rounded-xl border border-destructive/40 bg-destructive/5 p-5">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-destructive">
+        <section className="tone-critical rounded-xl border border-[#a64d45]/30 p-5">
+          <h2 className="flex items-center gap-2 font-heading text-lg text-[#8f3d36]">
             <AlertTriangle className="h-4 w-4" />
             Blocking Reasons
           </h2>
@@ -180,17 +193,17 @@ export function ReportView({ project, report }: ReportViewProps) {
         </section>
       )}
 
-      <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
-        <h2 className="text-base font-semibold">Recommendations</h2>
+      <section className="paper-panel rounded-xl p-5">
+        <h2 className="font-heading text-lg text-[var(--brown)]">
+          Recommendations
+        </h2>
         {recommendations.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
-            No recommendations recorded.
-          </p>
+          <p className="script mt-2 text-sm">No recommendations recorded.</p>
         ) : (
           <ul className="mt-3 space-y-2 text-sm">
             {recommendations.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4d5f43]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -198,7 +211,7 @@ export function ReportView({ project, report }: ReportViewProps) {
         )}
       </section>
 
-      <p className="text-xs text-muted-foreground">
+      <p className="border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--ink-soft)]">
         Readiness score and decision are computed deterministically by ShipSure
         backend logic. AI analysis is advisory and cannot override the decision.
       </p>

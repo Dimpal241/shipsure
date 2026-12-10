@@ -49,7 +49,7 @@ export default function BugsPage({ params }: BugsPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-muted-foreground">Loading bugs...</div>
+        <div className="script text-sm">Loading bugs...</div>
       }
     >
       <BugsContent params={params} />

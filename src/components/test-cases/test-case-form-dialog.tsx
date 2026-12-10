@@ -145,18 +145,24 @@ export function TestCaseFormDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="test-case-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(48,37,34,0.55)] p-4 backdrop-blur-[2px]"
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-lg">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 id="test-case-dialog-title" className="text-lg font-semibold">
-            {isEdit ? "Edit Test Case" : "Create Test Case"}
-          </h2>
+      <div className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--paper-bright)] p-6 text-[var(--ink)] shadow-[0_40px_80px_-40px_rgba(48,37,34,0.6)] sm:p-7">
+        <div className="mb-5 flex items-start justify-between">
+          <div>
+            <p className="eyebrow">{isEdit ? "Revise case" : "New case"}</p>
+            <h2
+              id="test-case-dialog-title"
+              className="mt-1.5 font-heading text-2xl text-[var(--brown)]"
+            >
+              {isEdit ? "Edit Test Case" : "Create Test Case"}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="rounded-md p-1 text-[var(--ink-soft)] hover:bg-[#efe5d2] hover:text-[var(--brown)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -165,7 +171,7 @@ export function TestCaseFormDialog({
         {formError && (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+            className="tone-critical mb-4 flex items-start gap-2 rounded-lg border border-[#a64d45]/25 p-3 text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{formError}</span>
@@ -174,8 +180,8 @@ export function TestCaseFormDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <label htmlFor="test-case-title" className="text-sm font-medium">
-              Title <span className="text-destructive">*</span>
+            <label htmlFor="test-case-title" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+              Title <span className="text-[#8f3d36]">*</span>
             </label>
             <input
               id="test-case-title"
@@ -185,17 +191,17 @@ export function TestCaseFormDialog({
               placeholder="e.g. User can sign in with valid credentials"
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.title)}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.title && (
-              <p className="text-xs text-destructive">{fieldErrors.title}</p>
+              <p className="text-xs text-[#8f3d36]">{fieldErrors.title}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="test-case-description"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
               Description
             </label>
@@ -206,10 +212,10 @@ export function TestCaseFormDialog({
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Short summary of the scenario under test..."
               disabled={isSubmitting}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.description && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.description}
               </p>
             )}
@@ -218,7 +224,7 @@ export function TestCaseFormDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="test-case-preconditions"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
               Preconditions
             </label>
@@ -229,19 +235,19 @@ export function TestCaseFormDialog({
               onChange={(e) => setPreconditions(e.target.value)}
               placeholder="Account exists, service is running, etc."
               disabled={isSubmitting}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.preconditions && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.preconditions}
               </p>
             )}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="test-case-steps" className="text-sm font-medium">
+            <label htmlFor="test-case-steps" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
               Test Steps{" "}
-              <span className="font-normal text-muted-foreground">
+              <span className="text-[11px] font-normal normal-case tracking-normal text-[var(--ink-soft)]">
                 (one step per line)
               </span>
             </label>
@@ -252,19 +258,19 @@ export function TestCaseFormDialog({
               onChange={(e) => setStepsText(e.target.value)}
               placeholder={"Open the login page\nEnter valid credentials\nSubmit the form"}
               disabled={isSubmitting}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 font-mono text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.steps && (
-              <p className="text-xs text-destructive">{fieldErrors.steps}</p>
+              <p className="text-xs text-[#8f3d36]">{fieldErrors.steps}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="test-case-expected-result"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
-              Expected Result <span className="text-destructive">*</span>
+              Expected Result <span className="text-[#8f3d36]">*</span>
             </label>
             <textarea
               id="test-case-expected-result"
@@ -274,10 +280,10 @@ export function TestCaseFormDialog({
               placeholder="User is redirected to the dashboard with an active session."
               disabled={isSubmitting}
               aria-invalid={Boolean(fieldErrors.expected_result)}
-              className="flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)]/70 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             />
             {fieldErrors.expected_result && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.expected_result}
               </p>
             )}
@@ -287,7 +293,7 @@ export function TestCaseFormDialog({
             <div className="space-y-1.5">
               <label
                 htmlFor="test-case-priority"
-                className="text-sm font-medium"
+                className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
               >
                 Priority
               </label>
@@ -298,7 +304,7 @@ export function TestCaseFormDialog({
                   setPriority(e.target.value as TestCasePriority)
                 }
                 disabled={isSubmitting}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
               >
                 {testCasePriorityValues.map((value) => (
                   <option key={value} value={value}>
@@ -311,7 +317,7 @@ export function TestCaseFormDialog({
             <div className="space-y-1.5">
               <label
                 htmlFor="test-case-category"
-                className="text-sm font-medium"
+                className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
               >
                 Category
               </label>
@@ -322,7 +328,7 @@ export function TestCaseFormDialog({
                   setCategory(e.target.value as TestCaseCategory)
                 }
                 disabled={isSubmitting}
-                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
               >
                 {categoryOptions.map((value) => (
                   <option key={value} value={value}>
@@ -336,7 +342,7 @@ export function TestCaseFormDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="test-case-requirement"
-              className="text-sm font-medium"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]"
             >
               Associated Requirement
             </label>
@@ -345,7 +351,7 @@ export function TestCaseFormDialog({
               value={requirementId}
               onChange={(e) => setRequirementId(e.target.value)}
               disabled={isSubmitting || requirements.length === 0}
-              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="flex h-10 w-full rounded-lg border border-[var(--line-strong)] bg-[var(--paper-bright)] px-3 py-2 text-sm text-[var(--brown)] focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/35 disabled:opacity-50"
             >
               <option value="">
                 {requirements.length === 0
@@ -359,7 +365,7 @@ export function TestCaseFormDialog({
               ))}
             </select>
             {fieldErrors.requirement_id && (
-              <p className="text-xs text-destructive">
+              <p className="text-xs text-[#8f3d36]">
                 {fieldErrors.requirement_id}
               </p>
             )}

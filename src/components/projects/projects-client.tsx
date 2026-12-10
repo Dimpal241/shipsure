@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/editorial";
 import type { ProjectRecord } from "@/lib/dashboard/metrics";
 import { DeleteProjectDialog } from "./delete-project-dialog";
 import { ProjectFormDialog } from "./project-form-dialog";
@@ -65,24 +66,22 @@ export function ProjectsClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Create and manage applications tracked in ShipSure.
-          </p>
-        </div>
-
-        <Button onClick={() => setShowCreateDialog(true)}>
-          <Plus className="h-4 w-4" />
-          New Project
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="The archive"
+        title="Projects"
+        description="Create and manage the applications tracked in your ledger."
+        actions={
+          <Button onClick={() => setShowCreateDialog(true)}>
+            <Plus className="h-4 w-4" />
+            New Project
+          </Button>
+        }
+      />
 
       {initialError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
+          className="tone-critical flex items-start gap-2.5 rounded-lg border border-[#a64d45]/25 p-4 text-sm"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>Failed to load projects: {initialError}</span>
@@ -92,7 +91,7 @@ export function ProjectsClient({
       {statusMessage && (
         <div
           role="status"
-          className="flex items-center justify-between gap-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300"
+          className="tone-success flex items-center justify-between gap-2.5 rounded-lg border border-[#647b59]/25 p-3 text-sm"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -109,13 +108,15 @@ export function ProjectsClient({
       )}
 
       {projects.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-muted/30 p-12 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <div className="rounded-xl border border-dashed border-[var(--line-strong)] bg-[#f8f1e3]/60 p-12 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--gold)]/50 text-[var(--burgundy)]">
             <FolderKanban className="h-6 w-6" />
           </div>
-          <h2 className="text-lg font-semibold">No projects yet</h2>
-          <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-            Create your first project to organize test cases, track bugs, and
+          <h2 className="font-heading text-xl text-[var(--brown)]">
+            No projects yet
+          </h2>
+          <p className="script mx-auto mt-1.5 max-w-md text-sm">
+            Create your first project to organize test cases, track bugs and
             evaluate release readiness.
           </p>
           <Button
@@ -131,28 +132,28 @@ export function ProjectsClient({
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs"
+              className="paper-panel flex flex-col justify-between rounded-xl p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     href={`/projects/${project.id}`}
-                    className="text-base font-semibold hover:text-primary hover:underline"
+                    className="font-heading text-lg leading-snug text-[var(--brown)] hover:text-[var(--burgundy)]"
                   >
                     {project.name}
                   </Link>
                   <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] ${
                       project.status === "active"
-                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "bg-muted text-muted-foreground"
+                        ? "tone-success"
+                        : "tone-muted"
                     }`}
                   >
                     {project.status}
                   </span>
                 </div>
 
-                <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--ink-soft)]">
                   {project.description || "No description provided."}
                 </p>
 
@@ -161,7 +162,7 @@ export function ProjectsClient({
                     href={project.app_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    className="mt-3 inline-flex items-center gap-1 text-xs text-[var(--burgundy)] hover:underline"
                   >
                     <span className="truncate max-w-[220px]">
                       {project.app_url}
@@ -171,7 +172,7 @@ export function ProjectsClient({
                 )}
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-3">
+              <div className="mt-5 flex items-center justify-between border-t border-[var(--line)] pt-3">
                 <Link
                   href={`/projects/${project.id}`}
                   className={buttonVariants({ variant: "outline", size: "sm" })}
@@ -193,7 +194,7 @@ export function ProjectsClient({
                     size="icon-sm"
                     onClick={() => setDeletingProject(project)}
                     aria-label={`Delete ${project.name}`}
-                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    className="text-[#8f3d36] hover:bg-[#a64d45]/10 hover:text-[#8f3d36]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>

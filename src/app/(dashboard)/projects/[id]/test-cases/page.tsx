@@ -45,7 +45,7 @@ export default function TestCasesPage({ params }: TestCasesPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="text-sm text-muted-foreground">Loading test cases...</div>
+        <div className="script text-sm">Loading test cases...</div>
       }
     >
       <TestCasesContent params={params} />

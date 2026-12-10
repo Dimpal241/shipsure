@@ -20,6 +20,7 @@ import {
   CoverageDonut,
   ExecutionOutcomeChart,
 } from "@/components/analytics/coverage-charts";
+import { Eyebrow } from "@/components/ui/editorial";
 import { formatDateUtc } from "@/lib/date-format";
 import type { TestCaseMetrics } from "@/lib/test-cases/metrics";
 import type { ProjectRecord } from "@/lib/dashboard/metrics";
@@ -61,7 +62,7 @@ export function ProjectDetailClient({
       <div>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--burgundy)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Projects
@@ -71,7 +72,7 @@ export function ProjectDetailClient({
       {statusMessage && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300"
+          className="tone-success flex items-center justify-between rounded-lg border border-[#647b59]/25 p-3 text-sm"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -87,41 +88,46 @@ export function ProjectDetailClient({
         </div>
       )}
 
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs sm:flex-row sm:items-start">
-        <div className="space-y-2">
+      <div className="paper-panel flex flex-col justify-between gap-5 rounded-xl p-6 sm:flex-row sm:items-start sm:p-7">
+        <div className="space-y-2.5">
+          <Eyebrow>Project dossier</Eyebrow>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight">
+            <h1 className="font-heading text-3xl leading-tight text-[var(--brown)]">
               {project.name}
             </h1>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] ${
                 project.status === "active"
-                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                  : "bg-muted text-muted-foreground"
+                  ? "tone-success"
+                  : "tone-muted"
               }`}
             >
               {project.status}
             </span>
           </div>
 
-          <p className="max-w-2xl text-sm text-muted-foreground">
+          <p className="script max-w-2xl text-sm">
             {project.description || "No description provided."}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-[var(--ink-soft)]">
             {project.app_url && (
               <a
                 href={project.app_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-[var(--burgundy)] hover:underline"
               >
                 {project.app_url}
                 <ExternalLink className="h-3 w-3" />
               </a>
             )}
-            <span>Created {formatDateUtc(project.created_at)}</span>
-            <span>Updated {formatDateUtc(project.updated_at)}</span>
+            <span className="font-mono">
+              Created {formatDateUtc(project.created_at)}
+            </span>
+            <span className="font-mono">
+              Updated {formatDateUtc(project.updated_at)}
+            </span>
           </div>
         </div>
 
@@ -146,62 +152,75 @@ export function ProjectDetailClient({
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
+        <div className="paper-panel rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               Test Cases
             </span>
-            <ClipboardCheck className="h-4 w-4 text-primary" />
+            <ClipboardCheck className="h-4 w-4 text-[var(--burgundy)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold">{stats.testCasesCount}</p>
+          <p className="serif-number mt-2 text-3xl text-[var(--brown)]">
+            {stats.testCasesCount}
+          </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
+        <div className="paper-panel rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
-              Execution Records (Historical)
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+              Execution Records
             </span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--success)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold">
-            <span className="text-emerald-600">
+          <p className="serif-number mt-2 text-3xl">
+            <span className="text-[#4d5f43]">
               {stats.passedExecutionsCount}
             </span>{" "}
-            /{" "}
-            <span className="text-destructive">
+            <span className="text-[var(--line-strong)]">/</span>{" "}
+            <span className="text-[#8f3d36]">
               {stats.failedExecutionsCount}
             </span>
           </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-[11px] text-[var(--ink-soft)]">
             Passed / failed across all runs
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
+        <div className="paper-panel rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               Open Bugs
             </span>
-            <Bug className="h-4 w-4 text-amber-600" />
+            <Bug className="h-4 w-4 text-[var(--warning)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold">{stats.openBugsCount}</p>
+          <p className="serif-number mt-2 text-3xl text-[var(--brown)]">
+            {stats.openBugsCount}
+          </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
+        <div className="paper-panel rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               Latest Readiness
             </span>
-            <ShieldCheck className="h-4 w-4 text-primary" />
+            <ShieldCheck className="h-4 w-4 text-[var(--burgundy)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold">
+          <p className="serif-number mt-2 text-3xl text-[var(--brown)]">
             {stats.latestReadinessScore !== null
               ? `${stats.latestReadinessScore}/100`
               : "N/A"}
           </p>
           {stats.latestDecision && (
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Decision: {stats.latestDecision}
+            <p className="mt-0.5 text-[11px] text-[var(--ink-soft)]">
+              Decision:{" "}
+              <span
+                className={`font-semibold ${
+                  stats.latestDecision === "GO"
+                    ? "text-[#4d5f43]"
+                    : "text-[#8f3d36]"
+                }`}
+              >
+                {stats.latestDecision === "GO" ? "GO" : "NO-GO"}
+              </span>
             </p>
           )}
         </div>
@@ -210,16 +229,16 @@ export function ProjectDetailClient({
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href={`/projects/${project.id}/requirements`}
-          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+          className="paper-panel group rounded-xl p-5 transition-colors hover:border-[var(--gold)]/70"
         >
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <ListChecks className="h-4 w-4 text-primary" />
+            <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+              <ListChecks className="h-4 w-4 text-[var(--burgundy)]" />
               Requirements
             </h2>
-            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+            <ArrowLeft className="h-4 w-4 rotate-180 text-[var(--ink-soft)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--burgundy)]" />
           </div>
-          <p className="mt-1.5 text-sm text-muted-foreground">
+          <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-soft)]">
             Create and manage the behaviors this project must satisfy, then
             generate test cases from selected requirements.
           </p>
@@ -227,45 +246,47 @@ export function ProjectDetailClient({
 
         <Link
           href={`/projects/${project.id}/bugs`}
-          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+          className="paper-panel group rounded-xl p-5 transition-colors hover:border-[var(--gold)]/70"
         >
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <Bug className="h-4 w-4 text-primary" />
+            <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+              <Bug className="h-4 w-4 text-[var(--burgundy)]" />
               Bug Tracking
             </h2>
-            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+            <ArrowLeft className="h-4 w-4 rotate-180 text-[var(--ink-soft)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--burgundy)]" />
           </div>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Log defects with severity, status, and reproduction steps, and link
+          <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-soft)]">
+            Log defects with severity, status and reproduction steps, and link
             them to the test cases that surfaced them.
           </p>
         </Link>
 
         <Link
           href={`/projects/${project.id}/readiness`}
-          className="group rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs transition-colors hover:border-primary/50"
+          className="paper-panel group rounded-xl p-5 transition-colors hover:border-[var(--gold)]/70"
         >
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-semibold">
-              <ShieldCheck className="h-4 w-4 text-primary" />
+            <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--brown)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--burgundy)]" />
               Release Readiness
             </h2>
-            <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+            <ArrowLeft className="h-4 w-4 rotate-180 text-[var(--ink-soft)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--burgundy)]" />
           </div>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Evaluate GO / NO-GO from coverage, executions, and bugs, run AI
+          <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-soft)]">
+            Evaluate GO / NO-GO from coverage, executions and bugs, run AI
             quality analysis, and save downloadable readiness reports.
           </p>
         </Link>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
-          <h2 className="text-sm font-semibold">Requirement Coverage</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {stats.requirementsCovered} of {stats.requirementsCount} requirements
-            covered by test cases
+        <div className="paper-panel rounded-xl p-5">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
+            Requirement Coverage
+          </h2>
+          <p className="script mt-0.5 text-xs">
+            {stats.requirementsCovered} of {stats.requirementsCount}{" "}
+            requirements covered by test cases
           </p>
           <CoverageDonut
             coverage={{
@@ -278,11 +299,14 @@ export function ProjectDetailClient({
           />
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
-          <h2 className="text-sm font-semibold">Execution Outcomes</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {stats.passedExecutionsCount} passed · {stats.failedExecutionsCount}{" "}
-            failed · {stats.blockedExecutionsCount} blocked
+        <div className="paper-panel rounded-xl p-5">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
+            Execution Outcomes
+          </h2>
+          <p className="script mt-0.5 text-xs">
+            {stats.passedExecutionsCount} passed ·{" "}
+            {stats.failedExecutionsCount} failed ·{" "}
+            {stats.blockedExecutionsCount} blocked
           </p>
           <ExecutionOutcomeChart
             passed={stats.passedExecutionsCount}
@@ -291,20 +315,24 @@ export function ProjectDetailClient({
           />
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs">
-          <h2 className="text-sm font-semibold">Bug Severity Distribution</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+        <div className="paper-panel rounded-xl p-5">
+          <h2 className="font-heading text-lg text-[var(--brown)]">
+            Bug Severity Distribution
+          </h2>
+          <p className="script mt-0.5 text-xs">
             {stats.openBugsCount} open or in progress
           </p>
           <BugSeverityChart counts={stats.bugSeverityCounts} />
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
+      <section className="paper-panel rounded-xl p-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold">Test Case Status</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <h2 className="font-heading text-lg text-[var(--brown)]">
+              Test Case Status
+            </h2>
+            <p className="script mt-0.5 text-xs">
               Current status uses the latest execution per test case.
               Historical execution records are tracked separately.
             </p>
@@ -341,26 +369,25 @@ export function ProjectDetailClient({
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-border p-3"
+              className="paper-inset rounded-lg p-3"
             >
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-soft)]">
                 {item.label}
               </p>
-              <p className="mt-1 text-xl font-bold">{item.value}</p>
+              <p className="serif-number mt-1 text-2xl text-[var(--brown)]">
+                {item.value}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-3 flex flex-col justify-between gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col justify-between gap-2 border-t border-[var(--line)] pt-3 text-[11px] text-[var(--ink-soft)] sm:flex-row sm:items-center">
           <p>
             {testCaseMetrics.totalExecutions} historical execution record
             {testCaseMetrics.totalExecutions === 1 ? "" : "s"} · pass rate is
             computed over executed test cases.
           </p>
-          <Link
-            href="/dashboard"
-            className="font-medium text-primary hover:underline"
-          >
+          <Link href="/dashboard" className="gold-link">
             Return to Dashboard
           </Link>
         </div>
